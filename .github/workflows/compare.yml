@@ -1,0 +1,25 @@
+name: Standalone Ingleton Lean comparison
+on:
+  push:
+    branches: [check-linux]
+permissions:
+  contents: read
+jobs:
+  comparator:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the exact public proof snapshot
+        run: |
+          git clone --single-branch --branch palomar https://github.com/jacobalansussman/ingleton-certificates.git lean-project
+          git -C lean-project checkout --detach f9fae0030a8b52a2cda1391d094d20608853a356
+      - name: Prepare the official Lean toolchain
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap zstd
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst | tar --zstd -xf -
+          echo "$PWD/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Run the sandboxed comparison
+        working-directory: lean-project
+        run: sh check.sh --comparator
