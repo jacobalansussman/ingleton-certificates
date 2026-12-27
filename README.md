@@ -43,4 +43,10 @@ sh check.sh --comparator
 
 The last command requires a Linux host capable of running the Comparator sandbox. The export check compares all eleven target declarations in verified mode and checks the solution export with three other readers. These local checks do not constitute a registry verdict. The configuration path is `comparator.json`.
 
-The author directed the project. OpenAI ChatGPT contributed substantially to the mathematics, program generation, formalization and writing.
+Jacob Sussman directed the project. OpenAI ChatGPT contributed substantially to the mathematics, program generation, formalization and writing.
+
+## Code license
+
+Copyright 2026 Jacob Sussman. The Lean code and verification scripts in this standalone Palomar project are licensed under the [Apache License, Version 2.0](LICENSE) (SPDX identifier Apache-2.0). See [NOTICE](NOTICE) for attribution.
+
+The paper, companion manuscripts and separate Prove2Me project are outside the scope of this code license.
