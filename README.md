@@ -1,5 +1,7 @@
 # Branching posterior experiments and an upper bound for the Ingleton violation
 
+[Read the paper (PDF)](paper/Ingleton-Branches.pdf) · [LaTeX source](paper/main.tex) · [Pinned proof data](https://github.com/jacobalansussman/ingleton-certificates/tree/6a1ed6bae6d88e24b035f7ffdac76c9823278744)
+
 Research manuscript by Jacob A. Sussman, with substantial mathematical, computational and editorial assistance from OpenAI ChatGPT.
 
 The proposed universal coefficient is
