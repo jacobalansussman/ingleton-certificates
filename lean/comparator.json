@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Ingleton.step",
+    "Ingleton.escape",
+    "Ingleton.remainder",
+    "Ingleton.closure",
+    "Ingleton.comparison",
+    "Ingleton.tree1",
+    "Ingleton.tree2",
+    "Ingleton.tree3",
+    "Ingleton.tree4",
+    "Ingleton.tree5",
+    "Ingleton.tree6"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,17 @@
+PASS 6 columns, 39 rows, all unit changes
+PASS 7 columns, 49 rows, all unit changes
+PASS 9 columns, 69 rows, all unit changes
+PASS projection 1 79 terms (15107400, -279000, 469800, -2136600)
+PASS projection 2 78 terms (21571200, -396720, 665280, -3060000)
+PASS projection 3 79 terms (11570094, -210582, 349470, -1648782)
+PASS projection 4 80 terms (33669675, -591975, 947475, -4853475)
+PASS projection 5 55 terms (5470200, -89400, 131400, -787800)
+PASS projection 6 77 terms (3395548800, -42802200, 50538600, -424506600)
+PASS all eight rational endpoints, 25896 small-tree row tests, 27638 high-prefix and suffix tests
+Strict gain 863382761492494056803633012774902717031617084704167754/16569109967628193811521499523025377784834781432014351497993562679
+PASS local expansion 22 elementary terms
+PASS second local expansion
+PASS unaveraged recovery identity on the sixth table
+PASS dependence coefficients 74091256141051670491920692058593180499120 910530754487690630071640357106388398720 transfer correction 30920892642967870511805699280772625600
+PASS dependent-input identity. No term sets I(C;D) to zero.
+PASS both negative controls. Universal ratio at most 2026682205273378436466139814219397/13806389863733270559903892756303718

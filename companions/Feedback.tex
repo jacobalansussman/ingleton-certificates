@@ -1,0 +1,269 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,graphicx,booktabs,xcolor}
+\geometry{left=1.03in,right=1.03in,top=0.90in,bottom=0.91in,headheight=15pt,headsep=16pt}
+\definecolor{ink}{HTML}{16364D}\definecolor{teal}{HTML}{006960}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Research draft},pdftitle={A two-sample inequality for Ingleton violations}]{hyperref}
+\pagestyle{myheadings}
+\markright{\normalfont\small\color{ink}Information inequalities\quad / \quad Repeated samples and observations\hfill}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\hd}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\vspace{2pt}}
+\newcommand{\bh}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\newcommand{\ex}{\mathrm{e}}
+\newcommand{\HH}{H_0}
+\newcommand{\ph}{\varphi}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bb}{\boldsymbol}
+\newcommand{\LL}{\Lambda}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\la}{\lambda}
+\newcommand{\vv}{\operatorname{vol}}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\Img}{\operatorname{im}}
+\newcommand{\kerf}{\operatorname{ker}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\aaL}{\alpha}
+\newcommand{\lab}{\mathcal L}
+\newcommand{\QQ}{Q}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\gr}{\operatorname{Gr}}
+\begin{document}
+\newcommand{\obs}{\Psi}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\vt}{\mathcal U}
+\newcommand{\cp}{\mathsf C}
+\newcommand{\ep}{\mathcal D}
+\thispagestyle{empty}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\gap}{\mathcal P}
+{\small\bfseries\color{teal}PRIVATE RESEARCH DRAFT \hfill 27 DECEMBER 2026}
+\par\vspace{6pt}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}A two-sample inequality for\\Ingleton violations\par}
+\vspace{5pt}
+{\large How an observation of an edge changes the next experiment}
+\par\vspace{5pt}\hrule\vspace{5pt}
+For four finite random variables define
+\[
+\begin{aligned}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ Q_0&=H(ABCD),\quad
+ T=H(CD)-H(C\mid ABD)-H(D\mid ABC).
+\end{aligned}
+\]
+Write $M$ for the supremum of $V/Q_0$ over all finite laws with $Q_0>0$.
+
+\bh{Theorem 1.} Every finite law satisfies
+\[
+ \boxed{20101157369134785082\,V\ \le\ 2950715835644552659\,T.}
+\]
+Moreover, even a sequence with growing alphabets cannot approach this coefficient in the ratio $V/Q_0$. With the construction in \emph{Difference} we have
+\[
+ 0.11168443207188818871<M<
+ \frac{2950715835644552659}{20101157369134785082}
+ =0.146793330426603\ldots .
+\]
+This lowers the previous upper bound in \emph{NineColumns} by approximately $0.0000391551$. The gap between the bounds is about $0.03510890$.
+
+\bh{The mechanism.} Given one endpoint of an edge and a common input, draw two independent samples of its neighbor. A short entropy identity limits how much the two draws can tell us about one another. An observation that predicts both endpoints can force them to share information. To see this, put the observation inside the endpoint used for sampling, remove its private randomness and run the same experiment on the enlarged variables.
+
+\bh{Where the gain comes from.} The two endpoints can predict an observation with very different accuracies. The new test charges different amounts for the two prediction errors. Three uses of the test, together with the symmetric test of \emph{Tilt}, give the improvement.
+
+{\small\color{ink}Private, unreviewed research draft. The supporting papers and integer checks are included. The exact supremum and a matching construction remain open in this work.}
+\newpage
+\hd{1\quad The reduced law and the two draws}
+The identity $T=I(AB;CD)+I(C;D\mid AB)$ gives $0\le T\le Q_0$. We only need $V>0$. We use the reduction proved in \emph{Tilt}, pages 2--3, and specified in \emph{Crossing}, page 2. The reduced joint entropy is $Q=T$ and $V$ is unchanged. A reduced table is a limit of rescaled entropy tables. In that limit $CD$ and each triple determine all four variables, $I(C;D)=0$, and
+\[
+ \begin{gathered}
+ H(A)=H(B)=a,\qquad H(C)=H(D)=Q/2,\qquad H(AB)=b,\\
+ H(AC)=H(AD)=H(BC)=H(BD)=e,\\
+ V=2a-b+3Q-4e,\qquad U=Q+2a-b-9V .
+ \end{gathered}
+\]
+The experiments below also work for any table with these properties, regardless of the sign of its score. All sampling is done on actual finite laws before rescaling. We take the laws invariant under the separate swaps of $A,B$ and $C,D$. Independent products make the scales tend to infinity. Mixing the four orientations uniformly on common alphabets changes each entropy from its average by at most $\log 4$ before rescaling. We pass to joint converging subsequences as needed.
+
+\bh{Two draws.} Given $BC$, let $G$ be a fresh sample of $A$. Thus $A,G$ are independent given $BC$. Define $t$ by the limiting value of $I(A;G\mid C)$. This value is attached to the experiment, since the reduced four-variable table alone need not specify it.
+
+\bh{Lemma 2.} Every such experiment satisfies
+\[
+ \boxed{4t\le U.} \tag{1}
+\]
+To prove this, sample $EF$ as $BD$ given $AC$, then $GH$ as $AD$ given $BC$, using fresh randomness. Conditional on $C$, this makes $E,A,B,G$ a reversible path. Given $CEG$ redraw its interior independently as $L,K$ in that order. Finally draw $IJ$ as $CD$ given $ABFH$, independently of all other data given these four variables. The marginal of $A,B,C,G$ is precisely the one used for $t$.
+\newpage
+\hd{2\quad A certificate with seventeen terms}
+Each entry $(w,X,Y,S)$ in this table contributes $wI(X;Y\mid S)$. The sum is exactly $U-4t$ in the reduced limit.
+\[
+\begin{array}{rrrr@{\qquad\qquad}rrrr}
+\toprule w&X&Y&S&w&X&Y&S\\\midrule
+4&E&D&A&4&K&A&CEG\\
+8&G&E&AC&4&K&A&EI\\
+4&H&F&A&4&B&A&EIK\\
+4&F&B&AH&4&K&I&ACEG\\
+4&I&E&A&4&F&B&AGIL\\
+4&I&F&E&4&K&I&CGL\\
+4&I&E&BCG&4&K&B&CGIL\\
+&&&&4&K&E&BCGIL\\
+&&&&4&C&A&EHIKL\\
+&&&&4&K&B&FGIL\\\bottomrule
+\end{array}
+\]
+Here is how to expand the identity. The seven entries on the left use the path marginal through $J$. The ten on the right use the joined path through $L$. In particular $IJ$ has the same marginal with the original path in both lists. The redraw and the final sampling give
+\[
+\begin{aligned}
+ H(CEABGKL)&=2H(CEABG)-H(CEG),\\
+ I(IJ;CDEGKL\mid ABFH)&=0 .
+\end{aligned}
+\]
+Also $I(EF;BD\mid AC)=I(GH;ADEF\mid BC)=0$. Exchange each draw with its source on their marginal with the conditioning variables. Use reversal of the original path, reversal of both paths together, and exchange of $AB$ with $LK$ on $CEABGKL$. The four tuples $ABCD,AECF,BGCH,ABIJ$ have the reduced cell determinations. All these statements follow from the sampling rules.
+
+The file \texttt{fork.json} supplies the signed zero terms for the expansion in the table coordinates of \emph{Crossing}. Both checks verify the identity with integer coefficients. All seventeen entries are nonnegative, proving (1).\hfill$\square$
+
+\bh{Scope.} Only the two path drawings above are needed here. In the coordinate format of the full checker some marginal identities transport $H(C)$ and $Q$ through a rotated drawing. These transports just use $2H(C)=Q$ and the common cell law. No observation inequality is used in (1).
+\newpage
+\hd{3\quad Feeding an observation back into the law}
+Let $XY$ have the endpoint law of $AB$ at every finite stage. Let $O$ be any jointly sampled observation with a bounded rescaled entropy. Pass to limits and write
+\[
+ \delta=I(XY;O),\quad \alpha=I(X;O),\quad\beta=I(Y;O),\quad
+ h=\delta-\alpha,\quad l=\delta-\beta .
+\]
+\bh{Theorem 3.} For this oriented pair and observation,
+\[
+ \boxed{U-2\delta+20h+8l\ge0.} \tag{2}
+\]
+One may exchange $X,Y$. The older test from \emph{Tilt}, page 6, is $U-2\delta+10h+10l\ge0$. Test (2) improves it when $l>5h$.
+
+\bh{Joint extension.} Resample $C,D$ from the base conditional law given $X,Y$, independently of $O$. Also sample $P$ from the observation kernel with the two endpoints interchanged, independently of $(C,D,O)$ given $X,Y$. The enlarged law is invariant under simultaneous interchange of $X,Y$ and $O,P$, and under exchange of $C,D$. In the limit
+\[
+ I(O;CD)=\delta,\qquad g=I(O;C)=I(O;D),\qquad
+ \delta-2g=I(C;D\mid O)\ge0.
+\]
+The first equality uses conditional independence and $H(XY\mid CD)=0$ in the limit.
+
+\bh{Remove private randomness.} Condition on a bin of $O$ of rate $H(O\mid XY)$. This is the private entropy $H(O\mid XYCDP)$ by construction. The bin rule on page 2 of \emph{Tilt} subtracts the rate from exactly those entries containing $O$. Indeed every conditioning set omitting $O$ has conditional entropy of $O$ at least this rate. Repeat for $P$. Its private entropy did not change in the first step. Thus $H(O)=H(P)=\delta$ now, both are determined by $XY$ in the limit, and all mutual informations here between disjoint groups are preserved.
+
+Conditioning gives averages of entropy tables on the fibres. Rational approximations to these averages are realized by independent products. Symmetrize the approximating laws under the two indicated swaps as on page 2. The entries converge to the modified table, since it has the two symmetries. The construction needs no continuity assertion for the conditional sampling operation.
+\newpage
+\hd{4\quad The cost and the information recovered}
+Form $A'=(X,O)$ and $B'=(Y,P)$. These are actual tuples in the new approximating laws. All reduced determinations hold in the limit because $XY$ determines both added variables. Put
+\[
+ s=I(O;C\mid X),\qquad u=I(O;C\mid Y).
+\]
+The new parameters satisfy
+\[
+ Q'=Q,\qquad b'=b,\qquad a'=a+h,\qquad e'=e+h-s.
+\]
+For instance, $e'-e=H(O\mid XC)=H(O\mid X)-s$. Hence
+\[
+ V'=V-2h+4s,\qquad U'=U+20h-36s. \tag{3}
+\]
+
+\bh{Resampling.} At the new finite stages sample two neighbors $Y_1',Y_2'$ independently from the law of $B'$ given $A',C$. Since $O$ is a literal coordinate of $A'$, each draw has the correct joint marginal with $O,C$. By symmetry this is the two-draw experiment of Lemma 2 with the endpoints exchanged. In the limit, with $t'=I(Y_1';Y_2'\mid C)$, expansion gives
+\[
+\begin{aligned}
+ t'={}&2I(B';O\mid C)-H(O\mid C)\\
+ &+H(O\mid Y_1'Y_2'C)+I(Y_1';Y_2'\mid OC)\\
+ \ge{}&2\beta+2u-\delta-g .
+\end{aligned}
+\]
+Indeed $I(B';O\mid C)\ge I(Y;O\mid C)=\beta+u-g$, and $H(O\mid C)=\delta-g$.
+Using (1) on the new experiment and then (3) gives the stronger statement
+\[
+ U-2\delta+20h+8l\ \ge\
+ 36s+8u+2I(C;D\mid O)\ \ge\ 0 . \tag{4}
+\]
+This proves Theorem 3.\hfill$\square$
+
+\bh{Why this works.} Giving the first endpoint the observation costs only $h$ in entropy, however large $\delta$ may be. Both neighbors can then report information about the same observation. If $h=0$ and $U$ is small, (2) forces the second endpoint to miss at least $\delta/4-U/8$ of it.
+\newpage
+\hd{5\quad Combining the inequalities}
+We use the six finite experiments of \emph{Return}, with the history inequality (9) of \emph{NineColumns}. The path, cycle and extra-draw identities, auxiliary inequalities and their proofs are included in the archive. No numerical optimum is assumed.
+
+\bh{Where (2) applies.} In the notation of \emph{Crossing}, table 2 reads the joined path in the order $E,A,B,G,K,L$ with the last vertex adjacent to the first. Table 4 advances this reading by one step, relabels the marks accordingly and draws $IJ$ in that reading. All edges in both tables have the original endpoint law at every finite stage by stationarity, reversal symmetry and the conditional redraw. Apply (2) with the following multipliers. The label $I$ denotes the first member of the fresh pair $IJ$.
+\[
+\begin{array}{crrrr}
+\toprule\text{table}&X&Y&O&\text{weight}\\\midrule
+2&G&K&I&82405525431574878\\
+4&G&K&I&90193693995318924\\
+4&E&L&I&46684355621581092\\\bottomrule
+\end{array}
+\]
+The resamplings of Theorem 3 are separate witnesses. They need no joint coupling with one another.
+
+\bh{Integer sum.} Add these terms to 586 elementary inequalities, seven asymmetric inequalities, two symmetric observation inequalities, two Mat\'u\v{s} inequalities and $67347273096$ times (9) of \emph{NineColumns}. The elementary counts by table are $183,156,72,16,141,18$. The 220 signed identities in \texttt{bound.json} cancel the auxiliary entries. The sum is
+\[
+ 17704295013867315954\,Q-120606944214808710492\,V\ge0 .
+\]
+Divide by six and substitute $Q=T$.
+
+\bh{Strictness.} If $V/Q_0$ approached the fraction on page 1 then $T/Q_0$ would tend to one. Take a joint limit scaled to $Q=20101157369134785082$. All terms with positive coefficients vanish. Equation (9) of \emph{NineColumns} requires both $\theta=0$ and $\varepsilon=0$ in its notation. Adding only $\theta=0$ to the tight rows and experiment identities, exact elimination in \texttt{face.py} forces $\varepsilon=5661129352032$. This contradiction proves Theorem 1.\hfill$\square$
+\newpage
+\hd{6\quad A general information inequality}
+The feedback test has a form that needs no symmetry or cell determinations. With endpoints $X,Y$ in place of $A,B$, define
+\[
+ F(X,Y;O)=10I(X;O)+4I(Y;O)-13I(XY;O).
+\]
+Thus $F=\delta-10h-4l$. In particular $F\le I(X;Y)$, since $I(X;Y)\ge\alpha+\beta-\delta=\delta-h-l$.
+
+\bh{Theorem 4.} For arbitrary finite $X,Y,C,D,O,P$,
+\[
+ \boxed{T+I(X;Y)-9V\ \ge\ F(X,Y;O)+F(Y,X;P).}\tag{5}
+\]
+The observations can be unrelated. Either may be constant. The result holds conditional on any common variable by averaging.
+
+\bh{Proof.} First, $I(X;Y)+V\le I(C;XY)+I(D;XY)-I(C;D)\le T$ by the chain rule. If $V\le0$, the left side of (5) is at least $2I(X;Y)$.
+
+For $V>0$ perform the reductions of \emph{Tilt}, pages 2--3, retaining both observations. Conditioning on the prescribed bin $Z$ of $X$ preserves $I(X;Y)$, so $I(Z;Y)=0$ at the limiting scale. For either observation $W$, $I(XY;W)$ and $I(X;W)$ both drop by $I(Z;W)$. Meanwhile $I(Y;W)$ increases by $I(Y;Z\mid W)\ge0$. Thus both orientations of $F$ can only increase. The same argument applies to the next bin of $Y$. The argument can equivalently be read entrywise from the bin rule since $Z$ is determined by $X$ in the first step and by $Y$ in the second.
+
+Before removing the private entropies of $C,D$, resample the pair of observations jointly given $XY$ independently of $CD$. This preserves all entries in (5). Now each private removal preserves the observation marginals with $XY$, since the rate is private even in the enlarged table. Replacing $C$ by its final bin leaves those marginals unchanged as well.
+
+When averaging the four orientations, keep $O$ in the original endpoint order and $P$ in the reversed order. This gives one observation of a symmetric reduced law with $F$ equal to the average of the two resulting scores. Theorem 3 bounds twice that average by $U$. The left side of (5) is unchanged through the reduction, proving the claim.\hfill$\square$
+\newpage
+\hd{7\quad A finite separation test}
+The following five-variable polymatroid distinguishes (5) from the comparison tests below, even allowing overlapping tuples and conditioning. A polymatroid here is a normalized, monotone, submodular set function. In binary mask order with low bits $X,Y,C,D$, its entries are
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrr}
+\toprule
+ S&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\midrule
+ H(S)&0&40&40&64&37&57&57&74&37&57&57&74&74&74&74&74\\
+ H(SO)&10&40&42&64&42&57&59&74&42&57&59&74&74&74&74&74\\
+\bottomrule
+\end{array}
+\]
+At the displayed tuple, $T=74$, $V=10$, $I(X;Y)=16$ and $F(X,Y;O)=2$. Taking $P$ constant in (5) would require $0\ge2$. This also proves that the five-variable version of (5) is non-Shannon.
+
+\bh{Comparison class.} At every conditional tuple substitution the table passes the asymmetric inequality $\Phi$ of \emph{Tilt}, page 5, the symmetric observation inequality with $T$ in place of $Q$ and even the numerical test $74V\le10T$. This last check only describes the witness. We do not assert that this numerical test holds for every law. In addition, for any auxiliary tuple $W$ write
+\[
+\begin{array}{ll}
+ L=I(D;X\mid W),&M_1=I(D;W\mid X),\\
+ N=I(X;W\mid D),&P_1=I(Y;D\mid X)+I(X;D\mid Y),\\
+ R=I(Y;D\mid X)+I(X;Y\mid D).&
+\end{array}
+\]
+For every positive integer $n$ the table satisfies $V\le a+b/n+(n-1)u/2$ for each of
+\[
+ \begin{aligned}
+ (a,b,u)&=(L+M_1,N,P_1),\quad(L+N,M_1,R),\\
+ &\quad(I(X;Y\mid W)+I(X;W\mid Y),I(Y;W\mid X),R).
+ \end{aligned}
+\]
+The first test at $n=1$ is the auxiliary inequality (7) of \emph{Crossing}.
+
+\bh{Verification.} \texttt{separate.py} checks that closure of sets preserves every union entropy. It enumerates the resulting conditional tuples, including repetitions and empty sets. Only 40 quadruples have positive $V$ and these give 656 tests with $W$. Multiplication by $2n$ reduces each family to a quadratic with an exact integer minimum test. This proves separation from direct inequalities in the specified class. It leaves open what follows from other inequalities or auxiliary extensions.
+\end{document}

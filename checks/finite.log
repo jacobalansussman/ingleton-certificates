@@ -1,0 +1,42 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Checking Solution
+Checking FiniteEntropy
+Checking Bridge
+Checking Horizon
+Checking Columns
+'IngletonMission.atom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.compare_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.compare_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.conditional_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.swap_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.budget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.rate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.rate_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.normalize_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.copies_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.arch_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.input_bound_from_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.nonpositive_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.score_from_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.finite_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.power_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.bound_of_finite_experiments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.budget_of_finite_experiments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.secant_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.additional_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.prefix_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonMission.proportional_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel and 26 audited declarations
+Goal.lean:11:8: warning: declaration uses `sorry`
+Target compiled with one expected placeholder
+89ffca06c439731bfb8d9d81c4c8e4096eb65b6eab09017ebd71259646a6fee8  Audit.lean
+72fa6ea7e30fc79ccbfd4b319a673086b59bfb1fef8df82c25ab30b7be84f9c1  Bridge.lean
+9909309fdb87d598482f9f37f6407dc9c166fb72547bff2a854ff92ea2451287  Columns.lean
+399576daca69f867cf6bbfb4e7292b659bf74c3f3ccd4aec2c5863228616ecea  FiniteEntropy.lean
+120929ca1ade7cf4aee93e4ae8ee80e61a6a8580c8dc55c5d9ab07692cbd9da6  Goal.lean
+3ced00864673b9e344c578a237acc822658051b1d12c4be60da1aba914ed864d  Horizon.lean
+6287b5bc5d24ef733b3edf4f3463b310586bf5671d420585d81820eab8db5ca0  Solution.lean

@@ -1,0 +1,405 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,graphicx,booktabs,xcolor}
+\geometry{left=1.03in,right=1.03in,top=0.90in,bottom=0.91in,headheight=15pt,headsep=16pt}
+\definecolor{ink}{HTML}{16364D}\definecolor{teal}{HTML}{006960}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Research draft},pdftitle={An asymmetric information inequality and the Ingleton score}]{hyperref}
+\pagestyle{myheadings}
+\markright{\normalfont\small\color{ink}Information inequalities\quad / \quad Asymmetric conditioning\hfill}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\hd}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\vspace{2pt}}
+\newcommand{\bh}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\newcommand{\ex}{\mathrm{e}}
+\newcommand{\HH}{H_0}
+\newcommand{\ph}{\varphi}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bb}{\boldsymbol}
+\newcommand{\LL}{\Lambda}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\la}{\lambda}
+\newcommand{\vv}{\operatorname{vol}}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\Img}{\operatorname{im}}
+\newcommand{\kerf}{\operatorname{ker}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\aaL}{\alpha}
+\newcommand{\lab}{\mathcal L}
+\newcommand{\QQ}{Q}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\gr}{\operatorname{Gr}}
+\begin{document}
+\thispagestyle{empty}
+{\small\bfseries\color{teal}PRIVATE RESEARCH DRAFT \hfill 26 DECEMBER 2026}
+\par\vspace{6pt}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}An asymmetric information inequality\\and the Ingleton score\par}
+\vspace{5pt}
+{\large Two orientations and a grouped output on a six-cycle}
+\par\vspace{5pt}\hrule\vspace{5pt}
+For a joint distribution of four finite random variables put
+\[
+\begin{aligned}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ Q&=H(ABCD),\\
+ T&=H(CD)-H(C\mid ABD)-H(D\mid ABC).
+\end{aligned}
+\]
+Here $0\le T\le Q$, since $T=I(AB;CD)+I(C;D\mid AB)$.
+
+\bh{Theorem 1.} For every finite law,
+\[
+ \boxed{1102760\,V\le162067\,T.}
+\]
+This gives the following bounds for the supremum $M$ of $V/Q$ over $Q>0$, using the separate lower construction [3].
+\[
+ 0.11168443207188818871 < M\le
+ \frac{162067}{1102760}=0.14696488809895\ldots
+\]
+The improvement over the earlier three-table certificate [5] is
+$9350811/406672524520$. The two ends of this interval remain distinct.
+
+\bh{Theorem 2.} With the same unrestricted quantifiers,
+\[
+ \boxed{I(A;B)+3V\le I(C;ABD)+3I(A;B\mid C).}
+\]
+The two choices of distinguished input give separate constraints. Together they give
+$9V+2I(C;D)\le T+I(A;B)$. We prove Theorem 2 with a twelve-term identity. It applies after conditioning and with tuples as variables.
+
+\bh{Why the distinction matters.} Condition a second copy of a cell on a distant vertex. The two inputs of the copy can now be dependent. We keep both orientations of Theorem 2 and apply one orientation again with a larger output. At equality the new output information must satisfy an exact factor of six. We give further consequences for almost entropic extensions on pages 10 and 11. Page 12 treats all tuple substitutions.
+
+{\small\color{ink}Private, unreviewed research draft. Theorem 1 is computer assisted. All certificate arithmetic is exact. Priority has not been established.}
+\newpage
+\hd{1\quad Reducing the entropy table}
+We may assume $V>0$. Put $J=I(C;D\mid AB)$, $Z_X=I(C;D\mid X)$, and $i=I(A;B\mid CD)$. Expansion gives
+\[
+ V=J-Z_A-Z_B-i.
+\]
+We work with limits of rescaled entropy tables, called almost entropic tables. Independent products and limits permit addition, positive scaling and convex averages.
+
+\bh{Binning.} Conditioning on a bin of $X$ of rate $r\le H(X)$ subtracts $(r-H(X\mid S))_+$ from $H(S)$ for each set of variables $S$. Replacing $X$ by the bin preserves entries without $X$ and gives $H(S)+\min(r,H(X\mid S))$ on $SX$ when $X\notin S$.
+
+For a finite law use independent length-$n$ samples and assign each $X$-word uniformly and independently to one of $\lceil e^{nr}\rceil$ bins, using natural logs. For sampled words $x,s$ the expected conditional mass of the bin of $x$ given $s$ is at most $\Pr(x\mid s)+e^{-nr}$. Jensen's inequality for negative log and the law of large numbers give expected conditional bin entropy per sample at least $\min(r,H(X\mid S))-o(1)$. Counting and determinism give the matching upper bound. Summing the finitely many deficits selects a simultaneous deterministic map. The chain rule yields both formulas. Conditional entropies are averages of fibre tables. Continuity extends the operations to almost entropic tables.
+
+\bh{First reduction.} Condition on a bin of $A$ at rate $x=H(A\mid CD)$. For $S=BC,BD$, $H(A\mid S)\ge x$. Indeed
+\[
+ I(A;D\mid BC)=I(A;D\mid B)+J-Z_B>i
+\]
+and subtracting $i$ on the left gives $H(A\mid BC)-x$. Exchange $C,D$ for the other case. Entries containing $A$ decrease by $x$. Among the others only $BCD$ can change, decreasing by $i$. Hence $V,T$ and $I(A;B)$ are preserved and now $H(A\mid CD)=0$. Repeat for $B$ at its current rate $H(B\mid CD)$. The pair $CD$ now determines $AB$ in the entropy table.
+
+For $C$, then $D$, condition at the rate equal to its entropy given the other three variables. This reduces precisely entries containing that variable and preserves $V,T,I(A;B)$. Every triple and $CD$ now have the current joint entropy $Q=T$.
+
+
+For later use, the reduction so far preserves $I(A;B\mid C)$, $I(A;B\mid D)$, $I(C;D)$ and $I(C;ABD)$ as well. For the first two bins this follows by the entry changes above. Removing a private entropy subtracts a modular function, preserving each mutual information.
+\newpage
+\hd{2\quad Symmetry and the two paths}
+Replace $C$ by a bin of rate $H(C\mid D)$. Only its singleton entry can change, since $I(A;C)$ and $I(B;C)$ exceed $I(C;D)$ by $V>0$ and the chain rule. This leaves $V,T,I(A;B)$ intact and gives $I(C;D)=0$.
+
+Average under the swaps of $A,B$ and $C,D$. Denote this reduced table by $h$ and write
+\[
+ \begin{gathered}
+ a=h(A)=h(B),\quad b=h(AB),\quad h(C)=h(D)=Q/2,\\
+ e=h(AC)=h(AD)=h(BC)=h(BD),\quad V=2a+3Q-4e-b.
+ \end{gathered}
+\]
+Here and below $Q$ refers to the reduced joint entropy. We may choose finite approximating laws exactly invariant under both swaps. Use independent products to make the scales tend to infinity, embed each pair of alphabets in a common alphabet and mix the four orientations uniformly. The discrepancy from the entropy average is at most $\log4$ before rescaling. Perform all sampling steps on these finite laws and pass to a joint convergent subsequence. Added coordinates have bounded rescaled entropy by subadditivity.
+
+\bh{Original path.} Draw $EF$ as $BD$ given $AC$, then $GH$ as $AD$ given $BC$, each time with fresh independent randomness. The labels $E,A,B,G$ form a Markov chain given $C$ with successive marks $F,D,H$. We use
+\[
+ W=h(CEABG)=3Q-2e,\quad r=h(CEG),\quad p=h(CEAG).
+\]
+In particular $I(A;G\mid CE)=Q-e+r-p$.
+
+\bh{Closing and rotating.} Given $CEG$, sample another independent copy of both interior labels and all three marks. Rotate or reflect the cycle uniformly, retaining $C$. Call the resulting table $h'$, with labels and marks as follows, the last mark joining back to $E$.
+\[
+\begin{array}{c|cccccc}
+ \text{label}& E&A&B&G&K&L\\
+ \text{mark of next edge}&F&D&H&P&Y&Z
+\end{array}
+\]
+Write $U=EABGKL$, $W'=h'(CEABG)$ and $p'=h'(CEAG)$. The edge marginals with anchor and mark retain the reduced base table. The copy rule gives
+\[
+                    h'(CU)=2W-r. \tag{1}
+\]
+
+\newpage
+\hd{3\quad Two constraints on the cycle}
+The rotated path need not be Markov given $C$. We use the inequality
+\[
+           2(Q-e+r-p)-3(W-W')\ge0. \tag{2}
+\]
+Before rotation, two of six undirected arcs of length three are complete paths of entropy $W$ with $C$ included. Each other arc has the entropy of $A,E,L,K$ together with $C$ by reversal and exchange of the two paths. For that arc the chain rule gives
+\[
+ h(CELK)+h(A\mid CE)-I(A;LK\mid CE)
+ =W-I(A;LK\mid CE).
+\]
+Here the table is the one immediately before rotation. Given $CEG$, the two interiors are independent, so $I(A;LK\mid CE)\le I(A;G\mid CE)$. Averaging proves (2).
+
+\bh{How much of the anchor is recoverable.} We also have
+\[
+       h'(U)\ge 4W-2r-4e+2a+Q/2-2W'+2p'. \tag{3}
+\]
+Draw a fresh copy $N$ of $C$ given $U$. Then $h'(CNU)=2h'(CU)-h'(U)$. The sum in the following table equals
+\[
+  2(4e-2a-Q/2+2W'-2p'-h'(CNU)).
+\]
+A row $(w,X,Y,S)$ contributes $w I(X;Y\mid S)$. The two columns are read independently.
+\[
+\begin{array}{rrrr@{\quad\quad}rrrr}
+\toprule w&X&Y&S&w&X&Y&S\\\midrule
+2&D&C&N&1&G&F&BCKN\\
+2&B&A&DN&1&E&B&CGKLN\\
+4&N&D&A&2&C&A&BEHPLYN\\
+1&E&B&ACN&2&G&F&BKLN\\
+2&G&F&CN&2&E&D&AHKLN\\
+2&C&A&BEGN&2&G&F&ABKYZN\\
+1&G&F&CLN&&&&\\\bottomrule
+\end{array}
+\]
+To expand, use dihedral symmetry, exchange $C,N$ on the labels with those two coordinates, and the cell determinations of page 2 on each edge. The base cell also has the $C,D$ exchange. The verifier uses the letters $I,K,J,L,M$ for $K,L,P,Y,Z$ respectively in this identity only. Nonnegativity and (1) give (3).
+
+\newpage
+\hd{4\quad A twelve-term proof of Theorem 2}
+Write the slack in Theorem 2 as
+\[
+ \Phi(A,B;C,D)=I(C;ABD)+6I(A;B\mid C)+3I(A;B\mid D)
+ +3I(C;D)-4I(A;B).
+\]
+If $V\le0$, use $I(A;B)\le I(A;B\mid C)+I(C;AB)$ to conclude. For $V>0$, apply only the reductions on page 2. We retain both the original orientation and the possible dependence of $C,D$. The input pair and every triple determine the cell in the reduced table. Thus expansion gives
+\[
+ \begin{aligned}
+ \Phi={}&-4h(A)-4h(B)+4h(AB)-2h(C)-12Q\\
+ &+6[h(AC)+h(BC)]+3[h(AD)+h(BD)] .
+ \end{aligned}
+\]
+
+Starting from this table, use the original path experiment of page 3, drawing $EF$ as $BD$ given $AC$ and $GH$ as $AD$ given $BC$. Draw $IJ$ as $CD$ given $ABFH$. Use fresh randomness at each step. At the level of normalized limits the construction is justified by taking the conditional samples before passing to the limit, as on page 3. No symmetry of the base law is assumed here.
+
+The sum below equals $\Phi$. Each entry $(w,X,Y,S)$ contributes $wI(X;Y\mid S)$.
+\[
+\begin{array}{rrrr@{\qquad\qquad}rrrr}
+\toprule w&X&Y&S&w&X&Y&S\\\midrule
+2&G&D&B&1&C&A&EI\\
+2&H&F&A&1&I&G&B\\
+2&F&B&AH&1&I&G&C\\
+1&I&E&A&1&I&H&G\\
+1&I&E&C&1&C&B&GI\\
+1&I&F&E&2&H&F&CI\\\bottomrule
+\end{array}
+\]
+To check the identity, subtract from this sum
+\[
+ 4I(EF;BD\mid AC)+4I(GH;ADEF\mid BC)+2I(IJ;CDEG\mid ABFH).
+\]
+These terms vanish. Expand using exchange of each sample with its source on the sample, source and conditioning set, and the determining subsets of each cell. The remaining coefficients are those displayed above. Both replay programs check this calculation using \texttt{asym.json}. This proves Theorem 2. \hfill$\square$
+
+Adding the two orientations, use $I(C;ABD)+I(D;ABC)=T+I(C;D)$ to obtain
+\[
+ 9V+2I(C;D)\le T+I(A;B).
+\]
+
+\newpage
+\hd{5\quad Observations on the opposite edges}
+For any law, an auxiliary observation $O$, and the original definitions of $Q,V$, set $\Lambda=Q+I(A;B)-9V$. We need
+\[
+ \boxed{\Lambda/2+9I(AB;O)-5I(A;O)-5I(B;O)\ge0.} \tag{4}
+\]
+The sum of the two orientations on page 5 implies $\Lambda\ge0$ since $T\le Q$.
+
+For (4), retain $A,B,O$ and resample $C,D$ jointly given $AB$, independently of $O$. This preserves the base law. Put $\alpha=I(A;O)$, $\beta=I(B;O)$, $\delta=I(AB;O)$ and let a subscript $O$ denote a conditional average. Then
+\[
+ Q_O=Q-\delta,\qquad I(A;B\mid O)=I(A;B)-\alpha-\beta+\delta .
+\]
+Both $H(ABC)$ and $H(ABD)$ drop by $\delta$. The entry $H(CD)$ drops by at most $\delta$. Thus expansion gives
+\[
+ \begin{aligned}
+ V_O&\ge V-\alpha-\beta-2\delta
+    +\sum_{X\in\{A,B\}}\sum_{Y\in\{C,D\}}I(XY;O)\\
+    &\ge V+\alpha+\beta-2\delta .
+ \end{aligned}
+\]
+Apply $9V_O\le Q_O+I(A;B\mid O)$ by averaging and rearrange. This proves (4), which extends to almost entropic tables.
+
+\bh{Three uses.} On the rotated cycle draw $IJ$ as $CD$ given $ABFH$ with fresh randomness, retaining all cycle labels. Use (4) for edge $GK$ with observation $I$, and edge $KL$ with each of $I,J$. With the corresponding edge marks $P,Y$, each edge and its two inputs has the reduced base law at the finite stages up to the chosen rescaling limit. The same $\Lambda=Q+2a-b-9V$ applies to all three tests.
+
+\bh{Equality.} In the resampled law put
+\[
+ X=\sum_{R\in\{A,B\}}\sum_{S\in\{C,D\}} I(S;O\mid R).
+\]
+The displayed bound on $V_O$ retains an additional term $X$ on its right. By page 5, twice the left side of (4) is therefore at least $9X+2I(C;D\mid O)$. Equality forces both quantities to vanish. This fact will be used on page 11.
+\newpage
+\hd{6\quad The three tables in the main certificate}
+All three tables share the reduced base entropies. The symbols $K,L$ used as cycle vertices have a local meaning in table 2 only.
+
+\bh{Tables 0 and 1.} Use respectively the original and the rotated path through $H$. In the rotated case retain the draw of $IJ$ from page 6. The list below specifies the full sampling order. A row $X,S,Y$ means that $Y$ is sampled as $X$ given $S$ with fresh randomness.
+\[
+ \begin{array}{c|ccc|l}
+  & X&S&Y&\text{sampling applies in}\\\hline
+ 1&BD&AC&EF&\text{table 0}\\
+ 2&AD&BC&GH&\text{table 0}\\
+ 3&CD&ABFH&IJ&\text{both tables}\\
+ 4&C&ABEGI&K&\text{both tables}\\
+ 5&C&BEHJ&L&\text{both tables}\\
+ 6&L&CEG&M&\text{both tables}
+ \end{array}
+\]
+Each genuine sampling step gives an exchange of $X,Y$ on $XSY$, and zero conditional information of $Y$ with the old coordinates given $S$. In table 1 the first two exchanges hold by reflecting two consecutive edges about their shared vertex. The first two independence equations are omitted there. Both paths admit reflection $(A,E,F)\leftrightarrow(B,G,H)$ through $K$, since steps 3 and 4 preserve that reflection.
+
+\bh{Table 2.} Retain $A$ through $J$ from table 1 and use $K,L$ for the two additional cycle vertices. This table has the rotation on $CU$ and the reflection $(A,E,F,K)\leftrightarrow(B,G,H,L)$ fixing the other letters. On $ABCD$, $AECF$, $BGCH$ and $ABIJ$, each triple or the pair of inputs determines the cell. We also have (1) and
+\[
+ h'(ABCDEFGHIJKL)-h'(CU)=h'(ABFHIJ)-h'(ABFH). \tag{5}
+\]
+Indeed $F,D,H$ are determined by $CU$ at the entropy scale. The sample of $IJ$ was independent of all earlier coordinates given $ABFH$. Using this same $IJ$ in tables 1 and 2 gives the shared marginal through $J$.
+
+\newpage
+\hd{7\quad Five further constraints}
+\bh{The two path tables.} For arbitrary variables use the auxiliary inequality of Mat\'u\v{s} [4]
+\[
+ \begin{aligned}
+ 0\le {}& -V(X,Y;P,R)\\
+        & +I(R;X\mid Z)+I(R;Z\mid X)+I(X;Z\mid R).
+ \end{aligned}
+\]
+A direct certificate is supplied. Use the local letters $A,B,C,D,E$ for $X,Y,P,R,Z$, respectively. Draw $F$ as $E$ given $AD$ with fresh randomness. The fourteen elementary terms in \texttt{m1.json}, less $3I(F;BCE\mid AD)$, expand to the displayed right side using the exchange of $E,F$ on $ADEF$. In each of tables 0 and 1 use
+\[
+ (X,Y;P,R;Z)=(E,A;F,C;L).
+\]
+
+\bh{The cycle table.} Let a conditioning bar on $\Phi$ condition every term. The three additional constraints are
+\[
+ \boxed{\begin{aligned}
+ \Phi(A,B;I,J\mid K)&\ge0,\\
+ \Phi(A,B;J,I\mid K)&\ge0,\\
+ \Phi(AC,B;I,J\mid K)&\ge0 .
+ \end{aligned}}\tag{6}
+\]
+Each follows by applying Theorem 2 on every conditional fibre at the finite stages. In the third row, $AC$ is a single output whose alphabet is the product alphabet. The $C$ in this output is the original cycle anchor. Both inputs of this test are from the fresh sample.
+
+Subtracting the first slack from the third gives
+\[
+ 6I(C;B\mid AIK)+3I(C;B\mid AJK)-4I(C;B\mid AK).
+\]
+Indeed the difference in the term involving $I$ and all the other variables is $I(I;C\mid ABJK)=0$ by determination in the $ABIJ$ cell. The difference of slacks can have either sign in the algebraic comparison. When the first slack vanishes, the displayed expression is nonnegative. When both vanish, it is zero.
+
+The three tests impose no assumption that $I$ and $J$ remain independent after conditioning on $K$. In the optimizing tables of the next section this conditional dependence is compulsory.
+\newpage
+\hd{8\quad Certificate and exact optimization}
+Use the inequalities $I(X;Y\mid S)\ge0$ and $H(X\mid\text{all other letters})\ge0$. The file \texttt{bound.json} certifies
+\[
+ 20(162067Q-1102760V)\ge0 .
+\]
+The nonnegative summands are as follows.
+\[
+\begin{array}{lrr}
+\toprule \text{Source}&\text{Terms}&\text{Weights}\\\midrule
+ \text{Table 0, original path}&199&\text{in file}\\
+ \text{Table 1, rotated path}&118&\text{in file}\\
+ \text{Table 2, cycle}&250&\text{in file}\\
+ \text{Rotation and recovery, (2) and (3)}&2&1244600,\ 194280\\
+ \text{Edge }GK,\ O=I\text{ in (4)}&1&5940\\
+ \text{Edge }KL,\ O=I,J\text{ in (4)}&2&13596,\ 10824\\
+ \text{Auxiliary inequality, tables 0 and 1}&2&204114,\ 106680\\
+ \text{Three rows of (6) in order}&3&12108,\ 5412,\ 9540\\\bottomrule
+\end{array}
+\]
+Signed equalities include 84 shared entropy entries of tables 1 and 2, the base matching, sampling equations, (1) and (5). If $h(S)=h(SX)$ then $h(SY)=h(SXY)$ for every $Y$ by diminishing conditional entropy. This justifies propagating determinations to larger sets.
+
+Run \texttt{python3 -I check.py} in the extracted directory. It checks the path, cycle and auxiliary identities and adds the weighted contributions modulo the allowed identifications. Every coefficient of the residual is zero. The separate program \texttt{replay.py} uses named sets and graph components for the main identity and the asymmetric path identity. It rejects an increased coefficient of $V$.
+
+The bound holds after reduction. Since $V,T$ were unchanged and $Q$ became $T$, this proves Theorem 1. \hfill$\square$
+
+\bh{The finite model.} Take normalized polymatroids on the three letter sets with the base, sample exchanges, conditional independence equations, cell determinations, reflections and rotation on page 7 as used by the verifier. Require matching on the full base and through $J$ as specified there, impose (1), (5) and the nonnegative rows above, and allow all elementary inequalities. The file \texttt{primal.json} realizes the exact score $162067/1102760$ in this model. The program \texttt{primal.py} checks all 20,480 entries and 387,110 elementary tests. A polymatroid is a normalized monotone submodular set function. Its existence here leaves entropic realizability unresolved.
+
+\newpage
+\hd{9\quad What every maximizing table must satisfy}
+Normalize the reduced joint entropy to $Q=1102760$. At equality in Theorem 1 every positive summand on page 9 vanishes individually. The resulting linear equations force
+\[
+  a=650029,\qquad b=940693,\qquad 2e=1752789 .
+\]
+In particular $2e-a-Q=0$, so $I(C;D\mid A)=I(C;D\mid B)=0$ in the reduced base. The following entries in table 2 are forced as well.
+\[
+\begin{array}{lr@{\quad}lr}
+\toprule
+\text{Quantity}&\text{Value}&\text{Quantity}&\text{Value}\\\midrule
+ H(IJ\mid K)&877868&I(I;J\mid K)&35754\\
+ I(C;B\mid AK)&21138&I(C;B\mid AIK)&3523\\
+ I(C;J\mid AK)&0&I(C;IJ\mid ABK)&0\\
+ I(I;GK)&117771&I(I;G)&117771\\
+ I(I;K)&94569&&\\\bottomrule
+\end{array}
+\]
+For a replay run \texttt{python3 -I face.py}. The program takes the positive rows with the construction equations, removes dependent rows by integer elimination, and reduces every displayed assertion to zero in the resulting row space. It does not read the example optimizer.
+
+\bh{A sharp constraint on further observations.} Suppose the tables come from a maximizing sequence of laws. Consider any almost entropic extension by a letter $Z$ satisfying $I(Z;IJ\mid ABK)=0$. Replace $AC$ in the third line of (6) by $AZ$. Since the first line is tight, subtraction as on page 8 gives
+\[
+ 4I(Z;B\mid AK)\le6I(Z;B\mid AIK)+3I(Z;B\mid AJK).
+\]
+The chain rule and the stated conditional independence now give
+\[
+ \boxed{6I(Z;I\mid AK)+3I(Z;J\mid AK)\le5I(Z;B\mid AK).}
+\]
+The table above shows that $Z=C$ attains equality with $I(C;B\mid AK)>0$. Moreover $I(C;I\mid AK)=17615$, exactly five sixths of $I(C;B\mid AK)$. All these assertions concern normalized limits. They also apply to a sequence with $V/Q$ tending to the bound because the reduction, symmetrization, sampling and subsequence argument then produce a maximizing table.
+
+\newpage
+\hd{10\quad A second necessary violation}
+At the same hypothetical endpoint, let $X=G$, $Y=K$ and take $O=I$ from the cycle. Use the edge inputs $C,P$. Resample the two inputs given $XY$ independently of $O$ as on page 6 and denote the new inputs by $R,S$. The base law on $X,Y,R,S$ is unchanged and the three information values with $O$ are
+\[
+ I(XY;O)=I(X;O)=117771,\qquad I(Y;O)=94569 .
+\]
+Resampling is done at the finite stages. The positive weight on this use of (4) forces equality, so
+\[
+ I(R;S\mid O)=0,\qquad I(U;O\mid W)=0
+ \quad(U=R,S,\ W=X,Y).
+\]
+Since $RS$ determines $XY$ in the entropy table, $I(RS;O)=117771$. Both orientations on page 5 are tight given $O$. Indeed $9V_O=Q_O+I(X;Y\mid O)$ by equality in the chain on page 6, so both nonnegative slacks vanish. The base cross entropies agree. After conditioning, $H(WU\mid O)=H(WU)-I(W;O)$ for either $U$. Thus the two cross sums still agree, each input and the two outputs still determine the other input, and the two oriented slacks differ only by $-2[H(R\mid O)-H(S\mid O)]$. Consequently
+\[
+ I(R;O)=I(S;O)=117771/2 .
+\]
+These values and $I(R;S)=0$ give
+\[
+ \boxed{V(Y,O;R,S)=117771-94569=23202.}
+\]
+In fact $I(Y;O\mid U)=I(Y;O)-I(U;O)$ for $U=R,S$. The second violation can be realized at the level of limits with $H(O)=117771$ by conditioning on a bin of rate $H(O\mid XY)$. This is private entropy relative to $XYRS$ by resampling, so the mutual informations above are preserved.
+
+\bh{Remaining question.} The second violation and the equalities on page 10 are simultaneous requirements. We have neither proved them incompatible in the closed entropy cone nor produced a matching sequence of laws. The gap in $M$ is about $0.03528$.
+
+{\small\bh{References.} [1] Y. S. Abylkairov, \pc{1438}. [2] DelicateNorman, \pc{1675}. These concern the $5/34$ benchmark. [3] \emph{An Ingleton violation above one ninth}, included in the archive. [4] T. Kaced and A. Romashchenko, \ar{1207.5742}, proof of Theorem 2, for the Mat\'u\v{s} series. [5] \emph{A strict improvement on the Ingleton bound of $5/34$}, earlier private draft.}
+\newpage
+\hd{11\quad All tuple substitutions in the same tables}
+\bh{Proposition.} The exact optimum of the model on page 9 stays the same after imposing Theorems 1 and 2 in every orientation on arbitrary tuples of the letters within any one table, conditional on any other tuple from it. Tuples may overlap. This tests grouping and conditioning. New auxiliary variables and arbitrary functions of the letters lie outside this test.
+
+\bh{Removing overlap.} Work in a polymatroid after conditioning throughout on a fixed tuple. Delete already conditioned letters. Suppose $W$ occurs in at least two groups. For any expression $f$, write $\Delta f=f-f_{\mid W}$, so the second expression conditions additionally on $W$. Write $\Phi_C$ for the slack with $C$ distinguished and $\Phi_D$ for the reverse orientation. In each case
+\[
+  \Delta T=I(CD;W),\quad \Delta V\le0,\quad
+  \Delta\Phi_C\ge0,\quad \Delta\Phi_D\ge0.
+\]
+Here $A,B,C,D$ denote the full groups, including any occurrences of $W$. To verify these signs, use the following chain rule identities.
+
+\textbf{Both outputs contain $W$.} We have $\Delta V=-H(W\mid CD)$ and
+$\Delta\Phi_C=2H(W\mid C)+3H(W\mid CD)$. Exchange $C,D$ for the other orientation.
+
+\textbf{Both inputs contain $W$.} Set $u=H(W)-I(A;B)+I(A;B\mid W)\ge0$ by the chain rule. Then $\Delta V=-u$ and $\Delta\Phi_C=\Delta\Phi_D=4u$.
+
+\textbf{One of each.} By relabeling suppose $W$ occurs in $A,C$ only. With $p=I(W;D\mid B)$ we have
+\[
+ \Delta V=-p,\quad\Delta\Phi_C=H(W\mid B)+3p,\quad
+ \Delta\Phi_D=2I(W;B\mid D)+4p .
+\]
+Thus any failure persists after moving the common letter into the conditioning tuple. Repeat until all groups are disjoint. The program \texttt{overlap.py} checks the identities for all eleven membership patterns.
+
+\bh{Enumeration.} For each condition, discard groups with a redundant letter since that letter adds zero entropy in every larger union. Empty groups give $V\le0$. By page 5 only $V>0$ matters, so we require $I(A;B)$ to exceed each conditioned output information. Use both input orientations and the output symmetry. The program \texttt{grouped.py} tests \texttt{primal.json} with integer arithmetic. It finds respectively 22,329, 32,446 and 14,517 surviving positive cases and zero failed inequalities. This proves the proposition. \hfill$\square$
+\end{document}

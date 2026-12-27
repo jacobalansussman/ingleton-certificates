@@ -1,0 +1,265 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,graphicx,booktabs,xcolor}
+\geometry{left=1.03in,right=1.03in,top=0.90in,bottom=0.91in,headheight=15pt,headsep=16pt}
+\definecolor{ink}{HTML}{16364D}\definecolor{teal}{HTML}{006960}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Research draft},pdftitle={Coupled observations and the Ingleton score}]{hyperref}
+\pagestyle{myheadings}
+\markright{\normalfont\small\color{ink}Information inequalities\quad / \quad Coupled observations\hfill}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\hd}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\vspace{2pt}}
+\newcommand{\bh}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\newcommand{\ex}{\mathrm{e}}
+\newcommand{\HH}{H_0}
+\newcommand{\ph}{\varphi}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bb}{\boldsymbol}
+\newcommand{\LL}{\Lambda}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\la}{\lambda}
+\newcommand{\vv}{\operatorname{vol}}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\Img}{\operatorname{im}}
+\newcommand{\kerf}{\operatorname{ker}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\aaL}{\alpha}
+\newcommand{\lab}{\mathcal L}
+\newcommand{\QQ}{Q}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\gr}{\operatorname{Gr}}
+\begin{document}
+\newcommand{\obs}{\Psi}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\vt}{\mathcal U}
+\newcommand{\cp}{\mathsf C}
+\newcommand{\ep}{\mathcal D}
+\thispagestyle{empty}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\gap}{\mathcal P}
+{\small\bfseries\color{teal}PRIVATE RESEARCH DRAFT \hfill 27 DECEMBER 2026}
+\par\vspace{6pt}
+\newcommand{\ub}{\frac{15476459857172379885128708361138901}{105430460326053158206370229680771830}}
+\newcommand{\dcal}{\mathcal D}
+\newcommand{\mc}{\mathcal C}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}Coupled observations and the\\Ingleton score\par}
+\vspace{4pt}
+{\large A record from one experiment constrains a second six-cycle}
+\par\vspace{5pt}\hrule\vspace{5pt}
+For finite discrete variables let
+\[
+\begin{aligned}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ Q_0&=H(ABCD),\\
+ T&=H(CD)-H(C\mid ABD)-H(D\mid ABC).
+\end{aligned}
+\]
+Write $M$ for the supremum of $V/Q_0$ when $Q_0>0$.
+
+\bh{Theorem.} For every such joint distribution, $V\le cT$ with
+\[
+ \boxed{c=\ub.}
+\]
+Even a sequence of laws cannot approach $c$ in the ratio with denominator $Q_0$. Combining this with the lower construction in \emph{Difference} gives
+\[
+ 0.11168443207188818871 < M < c=0.14679305970314498453\ldots .
+\]
+The upper endpoint is lower than the one in \emph{Feedback} by approximately $2.70723\cdot10^{-7}$. The gap to the lower construction is still about $0.035109$.
+
+\bh{What changed.} A near-extremal law imposes requirements on observations of its outputs. We take one such observation, make it part of an output in a new law and run the whole experiment again. A pair of outputs elsewhere in the second cycle must then obey an information bound for two observations taken together. A local identity of 22 conditional mutual informations translates that requirement into a constraint connecting the two experiments.
+
+\bh{Verification.} The proof uses two exact integer sums and a signed combination of their common parameters. Two programs expand the sums independently. A third verifies the limiting contradiction. No optimality claim for a linear program is needed.
+
+{\small\color{ink}Private, unreviewed research draft. The exact supremum remains undetermined. The accompanying archive includes the preceding proofs and their checks.}
+\newpage
+\hd{1\quad The reduced experiment}
+By expansion $T=I(AB;CD)+I(C;D\mid AB)$, so $0\le T\le Q_0$. It suffices to treat $V>0$. We use the reduction of \emph{Tilt}, pages 2--3, and the six tables specified in \emph{Crossing}, pages 2--5, and \emph{Return}, pages 2--4. Here is the notation needed for the new argument.
+
+In a reduced table the joint entropy $Q$ equals the original $T$ and the violation is unchanged. The inputs $C,D$ are independent. They determine the cell, as does every triple. The two swaps within the outputs and within the inputs preserve the entropy table. Write
+\[
+ \begin{gathered}
+ a=H(A)=H(B),\quad b=H(AB),\quad e=H(AC)=H(BC)=H(AD)=H(BD),\\
+ H(C)=H(D)=Q/2,\qquad V=2a-b+3Q-4e,\qquad U=Q+2a-b-9V .
+ \end{gathered}
+\]
+The assertions are in normalized limits of finite entropy tables. Sampling takes place on finite laws with exact swap symmetry before passing to joint subsequences. Determinations in the limit are used only as entropy equalities.
+
+\bh{The cycle.} Given $AC$ draw $EF$ as a fresh copy of $BD$. Given $BC$ draw $GH$ as a fresh copy of $AD$. Given $CEG$ repeat the interior and marks of the path $E,A,B,G$ independently, writing the new path as $E,L,K,G$. Consecutive vertices around $E,A,B,G,K,L$ have the original output pair law. Each edge carries a mark making the common input $C$, the mark and the two endpoints a copy of the base cell.
+
+In table 4 advance the reading of the cycle by one step as in \emph{Crossing}. Continue to use the names $E,A,B,G,K,L$ in the shifted reading. The marks of $EA,AB,BG$ are now called $F,D,H$. Draw $IJ$ afresh as $CD$ given $ABFH$. In particular the $ABCD$ marginal in this reading still has the base law. No independence of the two arms at $A$ is presumed in this reading.
+
+\bh{Observation bounds.} For any cycle edge $XY$ and any observation $Z$ define $d=I(XY;Z)$, $u=I(X;Z)$, $v=I(Y;Z)$. By \emph{Tilt} and \emph{Feedback},
+\[
+ U\ge 10u+10v-18d,\qquad U\ge20u+8v-26d .\tag{1}
+\]
+Each bound uses the edge marginal and the base experiment. An observation may consist of several letters.
+\newpage
+\hd{2\quad Inserting a record into the second law}
+In table 4 of the first experiment take $X=E$, $Y=L$ and $O=I$. Write
+\[
+ \delta=I(XY;O),\qquad \beta=I(Y;O),\qquad h=I(Y;O\mid X).
+\]
+The following step applies to any observation of a pair with the original output law.
+
+\bh{A fresh cell.} Retain the joint law of $X,Y,O$ on the finite approximations. Given $X,Y$ sample new inputs from the base law independently of $O$. Also generate a record $P$ independently given the same endpoints, using the kernel of $O$ with the endpoint order interchanged. Call the two new inputs $C,D$ locally. Their joint law with $X,Y$ is the base law. In particular $XY$ is determined by $CD$ in the limit.
+
+As in \emph{Feedback}, pages 4--5, remove the private randomness of $O$ and then $P$. For clarity, conditioning on a bin of rate $H(O\mid XY)$ subtracts exactly that amount from every entropy containing $O$ and changes no other entry. Indeed the rate is private even given $XYCDP$, so every set omitting $O$ leaves at least this much entropy in it. The bin rule in \emph{Tilt} now applies. The private rate for the other record stays unchanged. After both removals the record entropies are $\delta$, both records are determined by $XY$ in the limit and $I(Y;O)=\beta$ still holds.
+
+\bh{New outputs.} Use $A'=(X,O)$ and $B'=(Y,P)$. Repeat the experiment with these outputs. Conditioning gives averages of entropy tables, realized up to arbitrary accuracy by independent products of fibres in rational proportions. Symmetrize the resulting approximations by the two swaps, moving the records with their outputs. The entropy discrepancy is bounded by $\log 4$ before rescaling, and the limiting table has the required symmetries. In particular one can read a record $W$ as a literal coordinate of $A'$ at every finite stage.
+
+Write primes for the new reduced parameters. Direct expansion gives
+\[
+ Q'=Q,\quad b'=b,\quad a'=a+h,\quad e\le e'\le e+h .\tag{2}
+\]
+Indeed $e'-e=H(O\mid XC)$ after removal, which lies between zero and $h$. The enlarged cell still satisfies the input and triple determinations. Its record obeys
+\[
+ H(W)=\delta,\qquad I(W;B')=\beta'\ge\beta,\qquad I(W;C)\le\delta/2. \tag{3}
+\]
+The last inequality follows from input symmetry and $I(C;D)=0$. This argument transfers the record and the listed entropies. It requires no continuity of a sampling kernel under limits of entropy tables.
+\newpage
+\hd{3\quad The local identity}
+Use table 4 of the second experiment, omitting primes on its letters. Read $W$ from the output now called $A$. For a set of letters $S$ in this table let $[S]=H(S)$. Define
+\[
+\begin{aligned}
+ \dcal={}&20[L]-18[KL]+10[I]-16[IJ]+8[CEI]-8[EFI]\\
+ &-2[AIK]-8[IJK]+8[EFIK]-8[EFIJK]-10[BGIK]+10[GIJK]\\
+ &+8[CHL]-10[AIL]+8[BCIL]-8[DIJL]+8[BGIL]-8[GIJL]\\
+ &-8[GHIL]+8[GHIJL]+10[AIKL]+8[BIKL]-8[BCIKL]\\
+ &-8[EFIKL]+16[EFIJKL]-8[BGIKL]+8[GIJKL].
+\end{aligned}
+\]
+\bh{Lemma.} The two tables satisfy the inequality
+\[
+ \boxed{U'-\dcal+13\delta-18\beta\ge0.} \tag{4}
+\]
+\bh{Proof.} Let $R=10I(K;IW)+10I(L;IW)-18I(KL;IW)$. Denote the nonnegative sum on page 5 by $S_0$. The identity checked there is
+\[
+ S_0+\big(5H(W)-10I(W;C)\big)+U'-R
+      = U'-\dcal+13H(W)-18I(W;B). \tag{5}
+\]
+The middle bracket on the left is nonnegative by (3). The last difference $U'-R$ is nonnegative by (1) on the edge $KL$ observed through the \emph{pair} $(I,W)$. Equation (3) then proves (4) on adding $18(\beta'-\beta)$.\hfill$\square$
+
+\bh{Interpretation.} In the first table the new information at $Y$ about $O$ once $X$ is known costs $h$ units to attach to one endpoint. In the second table both the earlier record $W$ and the fresh input $I$ can be used to predict endpoints $K,L$. Equation (4) couples the observation on the first edge to the full experiment on the enlarged outputs.
+
+The choice of representatives in $\dcal$ is immaterial within the equivalences on the next page. In the machine files the additional letter $W$ is named \texttt{M}, and the empty set is assigned entropy zero.
+
+\newpage
+\hd{4\quad Checking the 22 terms}
+Each row $(w,X,Y,Z)$ contributes $wI(X;Y\mid Z)$ to $S_0$. Read both halves of the table.
+\[
+\begin{array}{rrrr@{\qquad\qquad}rrrr}
+\toprule w&X&Y&Z&w&X&Y&Z\\\midrule
+8&W&A&CEIL&10&K&A&ILW\\
+8&L&D&CW&8&G&A&BCILW\\
+8&W&C&B&8&W&L&CEI\\
+8&K&A&CEIW&8&I&E&CLW\\
+10&W&K&B&8&K&A&BGILW\\
+10&W&G&BK&8&W&C&BGIL\\
+2&B&A&IKW&8&L&B&IKW\\
+10&G&A&BIKW&8&F&B&CIKLW\\
+8&L&D&CEIKW&8&W&K&BCIL\\
+10&W&I&BGK&8&K&E&CILW\\
+8&W&L&CE&8&W&G&BIKL\\
+\bottomrule
+\end{array}
+\]
+\bh{Checking (5).} Expand each mutual information in entropies. In $ABCD$, $AECF$, $BGCH$ and $ABIJ$, the last two letters or any triple determine the whole cell. Also $A$ determines $W$. These implications can be used in the presence of arbitrary extra letters. In addition the following exchanges identify entropies of subsets of the indicated domains.
+\[
+\begin{array}{cc}
+\toprule
+\text{Exchange in order}&\text{Domain}\\\midrule
+ BD\leftrightarrow EF&ABCDEFW\\
+ AD\leftrightarrow GH&ABCDGH\\
+ CD\leftrightarrow IJ&ABCDFHIJW\\
+ EAD\leftrightarrow KGH&EABGKLCDH\\
+ EKB\leftrightarrow AGL&EABGKLCF\\
+\bottomrule
+\end{array}
+\]
+The first two are the marginal exchanges of the exterior vertices and marks. The third is the conditional redraw. The final two are the symmetries of the advanced reading in \emph{Crossing}. The two exchanges whose domains include $W$ leave $A$ fixed. Their validity with $W$ present follows because it is read from $A$ before any limit.
+
+Collect terms using these rules. With $H(\varnothing)=0$ the result is
+\[
+ S_0=R+10I(W;C)+8H(W)-18I(W;B)-\dcal ,
+\]
+which gives (5). The two arithmetic checks implement this collection by different methods, one traversing the subset graph, the other merging integer indices.
+\newpage
+\hd{5\quad Combining the two experiments}
+Write $D=1265165523912637898476442756169261960$ for an integer scale in this section. The following integers are the weights and coefficients in the certificate.
+\[
+\begin{array}{c|r}
+\toprule
+ x &15304147230736657837115936979840\\
+ p &58291645797843160039567828555941696\\
+ q &14464034951543170487351195138222208\\
+ r &-28825021098091803547816408592069376\\
+ N_0&227392072746372785800786071613882908\\
+ N_1&-41674554460304227179241571280216096\\\bottomrule
+\end{array}
+\]
+Let $S_1,S_2$ denote the sums from the first and second experiments, respectively, including the signed identities. They use only earlier inequalities, with the following counts.
+\[
+\begin{array}{lrr}
+\toprule &S_1&S_2\\\midrule
+\text{Elementary inequalities}&519&494\\
+\text{Asymmetric inequalities of Tilt}&8&5\\
+\text{Symmetric observations in (1)}&3&0\\
+\text{Oriented observations in (1)}&3&3\\
+\text{Mat\'u\v{s} inequalities}&2&2\\
+\text{History inequality of NineColumns}&1&1\\
+\text{Signed identities}&214&218\\\bottomrule
+\end{array}
+\]
+Expanding the integer certificates in the two files \texttt{stage0.json} and \texttt{stage1.json} gives
+\[
+\begin{aligned}
+ S_1&=N_0Q-DV-x(13\delta-18\beta)-pe-(p+r)h-qb-ra,\\
+ S_2&=N_1Q-x(U'-\dcal)+pe'+qb'+ra'.
+\end{aligned}
+\]
+Both sums are nonnegative. Add $x$ times (4), $p(e+h-e')$ and the two zero terms $q(b-b')$ and $r(a+h-a')$. By (2) every addition is nonnegative. The result is
+\[
+ (N_0+N_1)Q-DV\ge0 .
+\]
+The negative $N_1$ is an intermediate coefficient. Only the combined numerator multiplies $Q$ in the final bound. Dividing by $D$ and recalling $Q=T$ proves the upper inequality on page 1.
+\newpage
+\hd{6\quad Excluding limiting equality}
+Assume $V/Q_0$ approaches $c$. Then $T/Q_0\to1$. Normalize the reduced laws to $Q=1$ and take joint subsequential limits for the first experiment, the attached record law and the second experiment. This use of limits is legitimate because the second experiment is an existence statement for each first limiting table, and all coordinates have uniform bounds after normalization. Each added letter has entropy bounded by a fixed sum of base entropies. The inequalities are linear in the recorded entries.
+
+Every positive summand on page 6 must vanish. The history inequality (9) of \emph{NineColumns} occurs with positive coefficient in each sum. Use the local names of its six-cycle in table 5, where $G$ denotes the common input. In each stage equality in that inequality implies
+\[
+ \theta=I(A;E\mid BG)=0,\qquad
+ \varepsilon=I(A;E\mid BDG)=0 .
+\]
+The two implications use the discarded $434\theta$ term and the strictly positive remainder from (8) there, respectively.
+
+\bh{Elimination.} Impose the tight component inequalities of $S_1,S_2$, the signed sampling identities, (4) at equality, $e'=e+h$, $b'=b$, $a'=a+h$, equal joint entropies and $\theta=0$ at both stages. The integer elimination in \texttt{face.py} gives, before imposing $\varepsilon=0$,
+\[
+\begin{aligned}
+ \varepsilon_1/Q&=\frac{3020399594925298925945652816}{10543046032605315820637022968077183},\\
+ \varepsilon_2/Q&=\frac{81001985058301590510578238426}{52715230163026579103185114840385915}.
+\end{aligned}
+\]
+Here subscripts refer to the first and second experiments. Both values are positive, a contradiction. This proves $M<c$.\hfill$\square$
+
+\bh{What the checks establish.} The numerical search was used to select coefficients. Replaying the two expansions and elimination takes only integer and rational arithmetic. The probabilistic arguments, including binning and conditional sampling, are mathematical proofs for review. They have not been formalized in a proof assistant.
+
+{\small\bh{Companion papers.} The archive includes \emph{Feedback} for the input observation inequalities and the enlargement step, \emph{Crossing} and \emph{Return} for the experiment, \emph{NineColumns} for strictness and the intervening drafts on which those results rely. The lower endpoint comes from \emph{Difference}. Earlier numerical ceilings are superseded here.}
+\end{document}

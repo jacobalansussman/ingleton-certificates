@@ -1,0 +1,376 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,graphicx,booktabs,xcolor}
+\geometry{left=1.03in,right=1.03in,top=0.90in,bottom=0.91in,headheight=15pt,headsep=16pt}
+\definecolor{ink}{HTML}{16364D}\definecolor{teal}{HTML}{006960}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Research draft},pdftitle={Joint error accounting for a sharper Ingleton bound}]{hyperref}
+\pagestyle{myheadings}
+\markright{\normalfont\small\color{ink}Information inequalities\quad / \quad Resampling histories\hfill}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\hd}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\vspace{2pt}}
+\newcommand{\bh}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\newcommand{\ex}{\mathrm{e}}
+\newcommand{\HH}{H_0}
+\newcommand{\ph}{\varphi}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bb}{\boldsymbol}
+\newcommand{\LL}{\Lambda}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\la}{\lambda}
+\newcommand{\vv}{\operatorname{vol}}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\Img}{\operatorname{im}}
+\newcommand{\kerf}{\operatorname{ker}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\aaL}{\alpha}
+\newcommand{\lab}{\mathcal L}
+\newcommand{\QQ}{Q}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\gr}{\operatorname{Gr}}
+\begin{document}
+\newcommand{\obs}{\Psi}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\vt}{\mathcal U}
+\newcommand{\cp}{\mathsf C}
+\newcommand{\ep}{\mathcal D}
+\thispagestyle{empty}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\gap}{\mathcal P}
+{\small\bfseries\color{teal}PRIVATE RESEARCH DRAFT \hfill 26 DECEMBER 2026}
+\par\vspace{6pt}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}Joint error accounting for a\\sharper Ingleton bound\par}
+\vspace{5pt}
+{\large Keeping the full history in a conditional resampling argument}
+\par\vspace{5pt}\hrule\vspace{5pt}
+For finite random variables let $h$ denote entropy and put
+\[
+ \begin{aligned}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ Q_0&=h(ABCD),\qquad T=h(CD)-h(C\mid ABD)-h(D\mid ABC).
+ \end{aligned}
+\]
+Here $T=I(AB;CD)+I(C;D\mid AB)$, so $0\le T\le Q_0$. Write $M$ for the supremum of $V/Q_0$ when $Q_0>0$.
+
+\bh{Theorem.} Every such law satisfies
+\[
+ \boxed{\displaystyle 4959525811006\, V\ \le\ 728220086821\,T .}
+\]
+Together with the construction in \emph{Difference}, this gives
+\[
+ 0.11168443207188818871<M\le
+ \frac{728220086821}{4959525811006}
+ =0.14683260347288855038\ldots
+\]
+The upper endpoint is smaller than the bound in \emph{Paired} by approximately $1.98923\cdot10^{-7}$. The gap to the known construction remains about $0.03514817$.
+
+\bh{The change.} When a fresh endpoint is drawn from the remaining columns, some of its information about those columns can already be present in the past. That part controls how much the next endpoint can reveal about the past. Only the remainder contributes to a second error. Tracking the entire history gives a subtraction in the recurrence for that error. The same distinction leads to a smaller cost for starting the experiment and a stronger estimate at the end.
+
+\bh{Verification.} An integer certificate combines 67 inequalities for the history. A second certificate carries the result through the six entropy tables of \emph{Return}. The supporting drafts and arithmetic checks are included. This is an unreviewed result. The exact supremum is unresolved.
+
+\newpage
+\hd{1\quad The two-path inequality}
+Assume $V>0$. Use the reduction in \emph{Crossing}, page 2. In the limiting table the joint entropy $Q$ equals the original $T$, the violation is unchanged, and the law has the two swap symmetries. Each triple and the input pair determine the entire cell at the entropy scale. The constructions run on actual finite laws before passing to normalized limits.
+
+\bh{Local letters.} For the remainder of the sampling argument the letters $A$ through $F$ have the local meanings in table 5 of \emph{Return}. Conditional on a common input $G$, the first path $A,B,C,D$ is a stationary reversible Markov chain. Given $A,D,G$, draw a second independent interior $F,E$ in that order. Write $U=ABCDEF$. Each edge retains a mark from the cell construction. These marks can always be drawn given $U,G$ with the original conditional law.
+
+All mutual informations in the local argument condition also on $G$, which we suppress. Entropies in the next display explicitly state their arguments. Let $d$ be the finite gap of \emph{Observe}, Theorem 1, at observation $G$, including its five errors. In the limit these errors vanish and by \emph{Relay}, page 2,
+\[
+ \begin{aligned}
+ d={}&h(ABCDEF)-2h(ABCDEFG)+2h(FG)+2h(DJ)\\
+     &-2h(F)-h(G)+2h(DEFG)-2h(DFG),
+ \end{aligned}\tag{1}
+\]
+where $J$ in this formula is the mark of $CD$. We use the observation inequality from the same page. For every $Y$ jointly distributed with the two paths,
+\[
+ I(A;Y)+I(D;Y)+\tfrac12\!\sum_{i=B,C,E,F} I(i;Y)
+ \le 2I(U;Y)+2d. \tag{2}
+\]
+This compares observations $G$ and $(G,Y)$ in \emph{Observe}. It applies to any genuine extension of the given law.
+
+Put
+\[
+\begin{aligned}
+ \sigma&=I(A;D),&\tau&=I(A;C\mid D),&r&=I(A;CE\mid D),\\
+ u&=I(B;F\mid D),&v&=I(C;E),&w&=I(D;BF),\\
+ \eps&=I(A;E\mid BD)=I(D;B\mid AE).
+\end{aligned}
+\]
+The last equality uses reversal and path exchange. Also $I(A;C)=I(B;D)=\tau+\sigma$ by the Markov property and reversal. Define three signed quantities
+\[
+ \mathsf a=2(\tau+\sigma-d),\qquad
+ \mathsf b=u-r,\qquad \mathsf c=v-w+r-2\tau .
+\]
+\newpage
+\hd{2\quad Ten columns and eight steps}
+We prove the following inequality in the finite experiment.
+\[
+ \boxed{\gap:=328094\eps-3397\mathsf a+1963\mathsf b+2048\mathsf c\ \ge0 .} \tag{3}
+\]
+Draw $A_1,D$ from the end distribution. Given them, draw $B_0$ as a left interior and $C_1,\ldots,C_{10}$ as right interiors, all independently. The common input $G$ is always available in these instructions. Put
+\[
+ \RR_i=(C_i,\ldots,C_{10}),\qquad k_i=11-i,\qquad
+ Y_1=B_0,\quad Z_i=(Y_i,A_i),\quad Y_{i+1}=(Z_i,B_i).
+\]
+At each step $1\le i\le8$, the current end and $D$ have the original joint distribution, with the $k_i$ columns drawn independently conditional on them in this marginal.
+
+\bh{Pivot.} Sample $B_i$ given $A_i,D,C_i$ as the missing left interior with fresh randomness. Retire column $i$. For $i<8$ draw $A_{i+1}$ as a fresh copy of $A_i$ given $B_i,D,\RR_{i+1}$. Thus $A_{i+1}$ has the old joint distribution with these data. In particular, the stated marginal is restored, and $B_i$ is independent of $\RR_{i+1}$ given $A_{i+1},D$. This also holds for $B_0$ at the start. Consequently $B_{i-1},B_i,D$ have the marginal of $B,F,D$.
+
+The columns in $\RR_i$ are exchangeable jointly with $Z_i,D$. This follows by induction since each resampling treats all the retained columns alike. They need not be independent given the entire history.
+
+\bh{Basic estimate.} Write $A=A_i,B=B_i$, and $X=\RR_{i+1}$. For each member $C'$ of $X$ we have $I(A;C'\mid BD)=\eps$. Also
+\[
+ I(A;X\mid BD)\le (k_i-1)\eps. \tag{4}
+\]
+Indeed $X$ has independent components given $A,D,B$, so use subadditivity given $B,D$. Both statements remain true with $A_{i+1}$ in place of $A_i$ when it is drawn.
+
+\bh{Observation steps.} At step $j$ one can draw the left interior for column $j+1$ as well, conditionally on $A_j,D,C_{j+1}$ with fresh randomness. Discard that interior after applying (2). Together the two consecutive columns, their left interiors and the current ends reproduce the original two-path marginal exactly.
+
+\newpage
+\hd{3\quad Quantities retained along the history}
+For each $1\le i\le8$ use $A=A_i$, $B=B_i$, $Z=Z_i$ and $C'=C_{i+1}$. Define
+\[
+\begin{aligned}
+ P_i&=I(Z;\RR_i\mid AD),& L_i&=I(D;Z\mid C'),\\
+ z_i&=I(Z;C_i\mid AD),& h_i&=I(Z;C'\mid AD C_i),\\
+ m_i&=I(Z;B\mid AD),& J_i&=I(Z;B\mid AD C'),\\
+ R_i&=I(A;Y_i\mid B_{i-1}D),&
+ d_i&=I(D;A\mid Y_i),\qquad f_i=I(D;B\mid Z).
+\end{aligned}
+\]
+Here $h_i$ is a scalar increment. All nine families are nonnegative. The initial values and elementary bounds are
+\[
+ \begin{array}{c}
+ P_1=R_1=0,\quad L_1=\eps,\qquad
+ d_i\le R_i\le k_i\eps,\\[2pt]
+ z_i\le h_i,\qquad m_i\le z_i,\qquad J_i\le h_i+m_i-z_i,\qquad
+ z_i+(k_i-1)h_i\le P_i .
+ \end{array}\tag{5}
+\]
+
+\bh{Proof.} The initial pivot $B_0$ is independent of the columns given $A_1,D$. The Markov property gives $I(D;A_1\mid C')=0$, and adjoining $B_0$ adds $\eps$. Since $I(A_i;D\mid B_{i-1})=0$,
+\[
+ R_i=d_i+I(A_i;Y_i\mid B_{i-1}).
+\]
+For $i>1$, the fresh draw of $A_i$ and (4) give $R_i\le I(A_i;\RR_i\mid B_{i-1}D)\le k_i\eps$. The bound also holds at $i=1$.
+
+The increments in the expansion of $P_i$ across the columns are nondecreasing. The entropy of the next column given only the ends and earlier columns is constant, whereas with $Z$ included it is nonincreasing by exchangeability. The first two increments are $z_i,h_i$. The pivot is generated from $C_i$ given $AD$, so $m_i\le z_i$. The chain rule gives
+\[
+ I(Z;C'\mid ADB)=z_i+J_i-m_i .\tag{6}
+\]
+To bound this by $h_i$, first adjoin $B$ to $Z$ at no change in this information because $B$ is independent of $C'$ given $AD$. Replace $B$ by its source $C_i$ and use independence of $C_i,C'$ given $AD$. This proves (5).
+\newpage
+\hd{4\quad The same information enters two estimates}
+For $1\le i<8$ write $s=i+1$. We use all four bounds
+\[
+\begin{aligned}
+ P_s+R_s&\le P_i-m_i+(k_i-1)\eps,\\
+ z_s&\ge z_i+J_i-m_i,\\
+ L_s-z_s&\le L_i-z_i+\eps+m_i+d_s,\\
+ P_s+L_s&\le P_i+L_i+k_i\eps-m_i+J_i .
+\end{aligned}\tag{7}
+\]
+Use the previous abbreviations, $N=A_s$, $X=\RR_s$, $Y=Y_s=(Z,B)$. For any subtuple $X'$ of $X$ the chain rule gives
+\[
+ I(YN;X'\mid ND)=I(Z;X'\mid ADB)+I(N;X'\mid YD). \tag{8}
+\]
+Indeed expand $I(YN;X'\mid D)$ starting with $A,B$ and then separately starting with $N$. Use $I(B;X'\mid AD)=0$ and $I(N;X'\mid D)=I(A;X'\mid D)$. For $X'=C'$ this gives the second inequality of (7) by (6).
+
+\bh{First bound.} For $X'=X$, the first term on the right of (8) is at most $P_i-m_i$, since $I(Z;BX\mid AD)\le P_i$. Fresh sampling gives the exact subtraction
+\[
+ I(N;X\mid YD)=I(N;X\mid BD)-R_s .
+\]
+Use (4) to conclude. Retaining $R_s$ is important since it will also bound a step in the opposite direction on page 7.
+
+\bh{Third bound.} Adjoining $B$ and then $N$ to $Z$ gives
+\[
+ L_s\le L_i+\eps+J_i+I(D;N\mid YC').
+\]
+The first increment is $I(D;B\mid ZC')\le I(D;B\mid AC')+J_i$ with $I(D;B\mid AC')=\eps$. The last increment is at most $d_s+I(N;C'\mid YD)$. Substituting (8) at $C'$ and (6) proves the third inequality.
+
+\bh{Fourth bound.} The two final terms $I(N;X\mid YD)$ and $I(D;N\mid YC')$ in the estimates of $P_s$ and $L_s$ sum to at most $I(N;DX\mid Y)$. This follows by expanding first at $C'$, then at $D$, then on the remaining columns. The latter information is at most $I(N;DX\mid B)$ by fresh sampling. Now use $I(N;D\mid B)=0$ and (4) to obtain (7).
+
+\newpage
+\hd{5\quad What the past reveals about the right end}
+For a consecutive range of steps put
+\[
+ \Delta(i,j)=\sum_{l=i}^j(d_l+f_l),\qquad \Delta(i,j)=0\ \text{if }i>j.
+\]
+This is the growth in information on $D$ from $Y_i$ to $Y_{j+1}$ when $i\le j$. We have
+\[
+ \boxed{\Delta(2,8)\le \mathsf c+2(L_8+\eps-z_8)+P_8+m_8.}\tag{9}
+\]
+
+\bh{A single column.} More generally, put $Y=Y_{i+1}$ and let $C'$ be any column retained after step $i$. Then
+\[
+ \begin{aligned}
+ I(Y;C'\mid D)&=\tau+z_i+J_i-m_i,\\
+ I(D;Y\mid C')&\le L_i+\eps+J_i .
+ \end{aligned}
+\]
+For the first line start at $A_i,B_i$, use independence of $B_i,C'$ given $A_i,D$, and apply (6). For the second line use the pivot increment on page 5. Subtracting cancels $J_i$ and yields
+\[
+ I(Y;C')\ge I(Y;D)+\tau-(L_i+\eps+m_i-z_i). \tag{10}
+\]
+
+\bh{The two remaining columns.} At $i=8$ we have $X=C_9 C_{10}$. Write $Y=Y_9$. From $I(Z_8;B_8 X\mid A_8D)\le P_8$ we obtain
+\[
+ I(Y;X)\le I(Y;D)+I(Y;X\mid D)
+       \le I(Y;D)+r+P_8-m_8 .
+\]
+The two columns have mutual information $v$ in their unconditional marginal given the suppressed $G$. Use (10) twice to get
+\[
+ \begin{aligned}
+ v&\ge I(Y;C_9)+I(Y;C_{10})-I(Y;X)\\
+  &\ge I(Y;D)+2\tau-r-2(L_8+\eps-z_8)-P_8-m_8 .
+ \end{aligned}
+\]
+At the other end $Y_2$ contains $B_0,B_1$, so $I(Y_2;D)\ge w$. Subtraction proves (9). Keeping $r-2\tau$ in $\mathsf c$ gives the signed form used in the certificate.
+\newpage
+\hd{6\quad One history across consecutive steps}
+Fix $3\le t\le e\le8$ and $Y=Y_{t-1}$ throughout the interval. Put
+\[
+ q_j=I(Y;A_j\mid D),\qquad q'_j=I(Y;B_j\mid D),\qquad
+ E_t=L_{t-2}+\eps+m_{t-2}-z_{t-2}.
+\]
+For $t\le j\le e$ we claim
+\[
+ \mathsf a\le q_j-q'_j+E_t+2(z_j+h_j)
+       +2\Delta(t-1,j-1)+2d_j+f_j. \tag{11}
+\]
+
+\bh{Proof of (11).} Apply (2) to the two columns $j,j+1$ at step $j$. The two left interiors have the same information with $Y$, and so do the two right interiors by exchangeability. The left interiors are generated from the two columns and the ends with fresh randomness. Thus, writing $z=I(Y;D)$ in this paragraph,
+\[
+ \begin{aligned}
+ I(Y;A_j)+I(Y;B_j)+I(Y;C_j)+z
+ &\le 2I(Y;U)+2d\\
+ &\le 2(z+q_j+z_j+h_j)+2d .
+ \end{aligned}
+\]
+The last estimate uses inclusion of $Y$ in $Z_j$ when estimating the information with the two columns given the ends. By (10), $I(Y;C_j)\ge z+\tau-E_t$. The two other bounds are
+\[
+\begin{aligned}
+ I(Y;A_j)&\ge q_j+\sigma-\Delta(t-1,j-1)-d_j,\\
+ I(Y;B_j)&\ge q'_j+\tau+\sigma-\Delta(t-1,j-1)-d_j-f_j.
+\end{aligned}
+\]
+Indeed $I(D;A_j\mid Y)$ costs at most the information gained by extending to $Y_j$ and then adjoining $A_j$. The same reasoning for $B_j$ includes both new increments. Substituting these estimates and cancelling $2z$ proves (11).
+
+\bh{Cancellation.} Since $Y$ is contained in $Y_{j+1}$,
+\[
+ q_{j+1}\le q'_j+I(Y;A_{j+1}\mid B_jD)
+           \le q'_j+R_{j+1}\qquad(t\le j<e).
+\]
+The middle steps of the interval therefore cost one $R$ each.
+
+\newpage
+\hd{7\quad The first and last steps}
+At the first step,
+\[
+ \begin{aligned}
+ q_t&\le R_t+I(Y;B_{t-1}\mid D)\\
+    &=R_t+u+I(Y;B_{t-1}\mid B_{t-2}D)\\
+    &\le R_t+u+R_{t-1}+z_{t-1}.
+ \end{aligned}\tag{12}
+\]
+Here $B_{t-2}$ belongs to $Y$. The next pivot $B_{t-1}$ is drawn from $A_{t-1},D,C_{t-1}$ with fresh randomness. Thus its last conditional information is bounded by adjoining $A_{t-1},C_{t-1}$ in that order in place of the pivot. The first term is $R_{t-1}$. The second equals $z_{t-1}$ because $B_{t-2}$ is independent of $C_{t-1}$ given $A_{t-1},D$.
+
+At the other end put $X'=C_e C_{e+1}$. Then
+\[
+ q'_e\ge r-\eps-z_e-h_e. \tag{13}
+\]
+Indeed $I(Y;X'\mid D)\ge r$ because $A_1$ belongs to $Y$. Moreover
+\[
+ I(Y;X'\mid B_eD)
+ \le I(A_e;X'\mid B_eD)+I(Z_e;X'\mid A_e B_e D)
+ \le \eps+z_e+h_e .
+\]
+For the first term, $C_e$ is independent of $A_e,C_{e+1}$ given $B_e,D$ by the path law and independent interiors. The other column gives exactly $\eps$. For the second term, adjoin $B_e$ to $X'$ before the conditioning on the pivot. It adds no information about $Z_e$ once $X'$ and the ends are known. The first two column increments then give the bound.
+
+\bh{Interval inequality.} Write $\ell=e-t+1$. Summing (11), cancelling between steps and using (12)--(13) gives
+\[
+ \boxed{\begin{aligned}
+ \ell\mathsf a\le {}&\mathsf b+R_{t-1}+z_{t-1}+\eps+z_e+h_e\\
+ &+\sum_{j=t}^{e}\big[R_j+E_t+2(z_j+h_j)+2\Delta(t-1,j-1)+2d_j+f_j\big].
+ \end{aligned}}\tag{14}
+\]
+The histories used here include every previous left end. This permits both the exact subtraction in (7) and the estimate by the first increment alone in (12).
+\newpage
+\hd{8\quad Two arithmetic certificates}
+\bh{The history calculation.} Use right side minus left side for each upper estimate. The file \texttt{weights.json} gives 67 positive integer multipliers. The keys for (5) and (7) use the following conventions, with the step index appended.
+\[
+ \begin{array}{cl@{\qquad}cl}
+ \toprule
+ \text{Key}&\text{Expression}&\text{Key}&\text{Expression}\\
+ \midrule
+ R&k_i\eps-R_i &D&R_i-d_i\\
+ H&h_i-z_i&M&z_i-m_i\\
+ J&h_i+m_i-z_i-J_i&P&P_i-z_i-(k_i-1)h_i\\
+ \mathrm{dyn}&\text{first bound in (7)} & Z&z_s-z_i-J_i+m_i\\
+ L&\text{third bound in (7)} & S&\text{fourth bound in (7)}\\
+ \bottomrule
+ \end{array}
+\]
+The prefix \texttt{non} denotes a nonnegative variable, with lowercase letters used in the file. The two initial terms used are $-P_1$ and $\eps-L_1$. The key \texttt{end} is (9). The six intervals of (14) carry the following weights divided here by $4410$.
+\[
+ \begin{array}{c|rrrrrr}
+ [t,e]&[3,4]&[4,5]&[5,6]&[6,7]&[7,8]&[8,8]\\
+ \midrule
+ \text{Weight}/4410&512&128&288&264&242&529
+ \end{array}
+\]
+The program \texttt{budget.py} expands the weighted sum. Every intermediate coefficient cancels, leaving
+\[
+                4410\,(328094\eps-3397\mathsf a+1963\mathsf b+2048\mathsf c).
+\]
+This proves (3). All draws and inequalities so far are finite. The number of draws is fixed, so we may now divide by the entropy scale and take the common subsequential limit, substituting (1).
+
+\bh{Second calculation.} Use the same six tables and marginal identifications as in \emph{Return}, page 4. Take the ten non-elementary inequalities listed there with updated multipliers, and add $4605404$ copies of (3). The full certificate \texttt{bound.json} also includes 544 elementary terms and 211 signed zero terms. The elementary counts in table order are $177,146,64,12,128,17$. Expansion in the original global letters gives
+\[
+         2184660260463\,Q-14878577433018\,V\ge0.
+\]
+Divide by three and recall $Q=T$. The case $V\le0$ holds directly. \hfill$\square$
+
+\newpage
+\hd{9\quad Mandatory values at the new endpoint}
+Suppose a sequence of finite laws has ratio tending to the upper endpoint on page 1. Since $V\le (728220086821/4959525811006)T$ and $T\le Q_0$, its ratios $V/T$ must have the same limit. Take the reduced tables and normalize to $Q=24797629055030$. There are only finitely many entries and each normalized entropy is bounded by subadditivity. A common subsequential limit exists.
+
+Using the original global letters for the first table, put $a=h(A)$, $b=h(AB)$, $e=h(AC)$. All positive summands of the second certificate must vanish. Integer elimination in \texttt{face.py} forces the following values, with the lower four lines in the local notation of page 2.
+\[
+ \begin{array}{lr@{\qquad}lr}
+ \toprule
+ \text{Quantity}&\text{Value}&\text{Quantity}&\text{Value}\\
+ \midrule
+ V&3641100434105&a&14584987701092\\
+ b&21156528620925&e&19691308378061\\
+ \midrule
+ \eps&88365816&\tau&10292982336\\
+ \sigma&0&r&20585964672\\
+ u&30702215376&v&30790581192\\
+ w&20497598856&d&0\\
+ \bottomrule
+ \end{array}
+\]
+In particular $2e-a-Q=0$ and $r=2\tau$, $u=3\tau-2\eps$, $v=3\tau-\eps$, $w=2\tau-\eps$. The last value $d=0$ follows from the vanishing of (3) and the other entries. Thus a putative limiting sequence would have to spend a strictly positive amount on the conditional information $\eps$. These are necessary conditions. This argument neither realizes such a sequence nor excludes it.
+
+\bh{Replay and dependencies.} Run \texttt{budget.py}, \texttt{check.py}, \texttt{independent.py} and \texttt{face.py} in the extracted \texttt{Ledger} folder using Python 3.10 or later. The second program uses named entropy subsets. The third uses integer subset indices and the seventeen-term expansion of the gap, and checks additional local chain rules. The last program is needed only for the equality conditions here. The programs certify finite arithmetic and do not formalize the sampling proof.
+
+{\small The review package includes the construction in \emph{Difference}, the base and path certificates in \emph{Tilt}, \emph{Crossing} and \emph{Return}, the observation argument in \emph{Observe}, and the earlier sampling work through \emph{Paired}. The new proof uses their stated inequalities and the same six-table model.}
+\end{document}

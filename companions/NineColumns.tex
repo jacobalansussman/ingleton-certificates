@@ -1,0 +1,346 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,graphicx,booktabs,xcolor}
+\geometry{left=1.03in,right=1.03in,top=0.90in,bottom=0.91in,headheight=15pt,headsep=16pt}
+\definecolor{ink}{HTML}{16364D}\definecolor{teal}{HTML}{006960}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Research draft},pdftitle={Nine columns for the Ingleton bound}]{hyperref}
+\pagestyle{myheadings}
+\markright{\normalfont\small\color{ink}Information inequalities\quad / \quad Overlapping histories\hfill}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\hd}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\vspace{2pt}}
+\newcommand{\bh}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\cmi}[3]{I(#1;#2\mid #3)}
+\newcommand{\iu}[2]{I(#1;#2)}
+\newcommand{\ex}{\mathrm{e}}
+\newcommand{\HH}{H_0}
+\newcommand{\ph}{\varphi}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bb}{\boldsymbol}
+\newcommand{\LL}{\Lambda}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\la}{\lambda}
+\newcommand{\vv}{\operatorname{vol}}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\Img}{\operatorname{im}}
+\newcommand{\kerf}{\operatorname{ker}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\aaL}{\alpha}
+\newcommand{\lab}{\mathcal L}
+\newcommand{\QQ}{Q}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\gr}{\operatorname{Gr}}
+\begin{document}
+\newcommand{\obs}{\Psi}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\vt}{\mathcal U}
+\newcommand{\cp}{\mathsf C}
+\newcommand{\ep}{\mathcal D}
+\thispagestyle{empty}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\gap}{\mathcal P}
+{\small\bfseries\color{teal}PRIVATE RESEARCH DRAFT \hfill 27 DECEMBER 2026}
+\par\vspace{6pt}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}Nine columns for the Ingleton bound\par}
+\vspace{5pt}
+{\large How the first and last pivots constrain each other}
+\par\vspace{5pt}\hrule\vspace{5pt}
+For four finite random variables let
+\[
+ \begin{aligned}
+ V&=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D),\\
+ T&=H(CD)-H(C\mid ABD)-H(D\mid ABC),\qquad Q_0=H(ABCD).
+ \end{aligned}
+\]
+Thus $0\le T=I(AB;CD)+I(C;D\mid AB)\le Q_0$. Write $M$ for the supremum of $V/Q_0$ over laws with $Q_0>0$.
+
+\bh{Theorem.} Every such law satisfies
+\[
+ \boxed{26024509951575242\,V\le 3821243480741111\,T.}
+\]
+The construction in \emph{Difference} and this estimate give
+\[
+ 0.11168443207188818871<M<
+ \frac{3821243480741111}{26024509951575242}=0.146832485524278\ldots
+\]
+The upper bound decreases by about $8.18\cdot 10^{-8}$ from \emph{LastPivot}. The unresolved gap is about $0.03514805$.
+
+\bh{Idea.} At the beginning of a time interval, an old history can tell us something about the next pivot beyond what its last pivot already tells us. The same information must be accounted for at the other end of the interval. Keeping a common column throughout the interval lets us cancel this term. Two columns suffice for the final test. This saves one column at every preceding step.
+
+\bh{Why the upper inequality is strict.} We can draw additional samples from the conditional distribution of one column given two successive endpoints. Each sample must reveal some of what the original eight columns tell us about the endpoints. But the information shared by the two endpoints limits how much these additional samples can reveal together. After 31 draws, the two estimates exclude equality even in a normalized limit.
+
+{\small\color{ink}Private, unreviewed research draft. The supporting proofs and exact arithmetic checks are in the accompanying archive. The result applies to unrestricted finite alphabets. The exact optimum remains unknown.}
+\newpage
+\hd{1\quad The finite experiment}
+Use \emph{Crossing}, page 2, and the six tables of \emph{Return} as in \emph{Ledger}. For $V>0$ the limiting reduced table has joint entropy $Q=T$ and unchanged $V$. The following experiments are performed on finite laws before normalization and passage to limits.
+
+\bh{Path notation.} Until the final aggregation we use local letters from table 5 and suppress the common conditioning on $G$. The stationary reversible Markov path $A,B,C,D$ and a second path $A,F,E,D$ have independent interiors given $A,D$. Write
+\[
+\begin{aligned}
+ \sigma&=I(A;D),& \tau&=I(A;C\mid D),& r&=I(A;CE\mid D),\\
+ u&=I(B;F\mid D),&\eps&=I(A;E\mid BD),&\theta&=I(A;E\mid B),\\
+ v&=I(C;E),&\gamma&=I(A;D\mid CE).
+\end{aligned}
+\]
+Use $d$ for the observation gap of \emph{Ledger}, page 2, including the finite errors. Our two signed parameters are
+\[
+ \mathsf a=2(\tau+\sigma-d),\qquad
+ \mathsf b=u-r=v-2\tau-\sigma-\gamma .
+\]
+The second identity is on page 3 of \emph{LastPivot}.
+
+\bh{Sampling.} Draw $A_1,D$ with the endpoint law. Draw one left interior $B_0$ and nine right interiors $C_1,\ldots,C_9$ independently given the ends. For $1\le i\le 8$ put
+\[
+ \RR_i=(C_i,\ldots,C_9),\quad k_i=10-i,\quad
+ Y_1=B_0,\quad Z_i=(Y_i,A_i),\quad Y_{i+1}=(Z_i,B_i).
+\]
+Generate $B_i$ as the matching left interior given $A_i,D,C_i$. Its kernel uses only $A_i,C_i$ by the Markov property. If $i<8$, draw $A_{i+1}$ with the law of $A_i$ given $B_i,D,\RR_{i+1}$. Use fresh randomness in each instruction.
+
+The retained columns are exchangeable jointly with $Z_i,D$. In the marginal with $A_i,D$ they and $B_{i-1}$ are conditionally independent draws. This holds initially and follows inductively from the distribution preserved by the endpoint draw. In particular $I(B_{i-1};B_i\mid D)=u$. For any retained column $X$ after step $i$, its joint law with $A_i,B_i,D$ is that of $E,A,B,D$ in corresponding order.
+\newpage
+\hd{2\quad Recording the exact losses}
+Take $X=C_{i+1}$, $A=A_i$, $B=B_i$, $Z=Z_i$. Use the quantities of \emph{Ledger}, page 4, and two additional nonnegative terms $U_i,V_i$. Here $V_i$ is local and distinct from the original numerator $V$.
+\[
+\begin{aligned}
+ P_i&=I(Z;\RR_i\mid AD),& L_i&=I(D;Z\mid X),\\
+ z_i&=I(Z;C_i\mid AD),& h_i&=I(Z;X\mid ADC_i),\\
+ m_i&=I(Z;B\mid AD),& J_i&=I(Z;B\mid ADX),\\
+ R_i&=I(A;Y_i\mid B_{i-1}D),& d_i&=I(D;A\mid Y_i),\\
+ f_i&=I(D;B\mid Z),& V_i&=I(B;Y_i\mid AX),\\
+ U_s&=I(A_s;Y_s\mid BX) &&(s=i+1\le 8).
+\end{aligned}
+\]
+The role of $X$ may be taken by any column retained after step $i$. Equations (5)--(8) of \emph{Ledger} apply with the updated $k_i$. In particular
+\[
+ P_1=R_1=0,\quad L_1=\eps,\quad d_i\le R_i\le k_i\eps,
+\quad z_i+(k_i-1)h_i\le P_i,
+\]
+\[
+ m_i\le z_i\le h_i,\qquad J_i\le h_i+m_i-z_i .
+\]
+For $s=i+1\le8$ put $W_i=\theta+U_s+V_i$. The transition rules are
+\[
+\begin{aligned}
+ P_s+R_s&\le P_i-m_i+(k_i-1)\eps,&z_s&\ge z_i+J_i-m_i,\\
+ L_s-z_s&= L_i-z_i+\eps+m_i+R_s-W_i,\\
+ P_s+L_s&\le P_i+L_i+k_i\eps-m_i+J_i-W_i .
+\end{aligned}\tag{1}
+\]
+To check the equality, adjoining $B$ adds $\eps+J_i-V_i$ to $L_i$ by the chain rule. The increment from $N=A_s$ is
+\[
+ I(D;N\mid Y_s X)=d_s+I(N;X\mid Y_sD)-I(N;X\mid Y_s).
+\]
+The middle term is $z_s-z_i-J_i+m_i$ by \emph{Ledger} (6),(8). Also
+$R_s=d_s+I(N;Y_s\mid B)$ and
+$I(N;Y_s\mid B)+I(N;X\mid Y_s)=\theta+U_s$.
+Substitution proves the equality. For the final inequality we combine the two exact increments before bounding either one.
+\newpage
+\hd{3\quad Two columns at any step}
+\bh{Completion of (1).} In the bound for $P_s$, before replacing the remaining information by $(k_i-1)\eps-R_s$, we have
+\[
+ P_s\le P_i-m_i+I(N;\RR_s\mid Y_sD).
+\]
+The two final increments for $P_s,L_s$ sum to
+\[
+\begin{aligned}
+ I(N;\RR_s\mid Y_sD)+I(D;N\mid Y_sX)
+ &= I(N;D\RR_s\mid Y_s)-I(N;X\mid Y_s)\\
+ &= I(N;D\RR_s\mid B)-\theta-U_s\\
+ &\le(k_i-1)\eps-\theta-U_s .
+\end{aligned}
+\]
+Here the fresh draw makes $N$ independent of $Y_s$ given $B,D,\RR_s$. Use $I(N;D\mid B)=0$ and subadditivity as in \emph{Ledger} (4). Adding the pivot increment $\eps+J_i-V_i$ proves (1).
+
+\bh{Mixed estimate.} Write $\Delta(p,q)=\sum_{i=p}^q(d_i+f_i)$, zero for an empty sum. For $2\le i\le8$ the history $Y=Y_{i+1}$ satisfies
+\[
+\begin{aligned}
+ I(Z;C_i)&=I(Z;D)+\tau+z_i-L_i,\\
+ I(Y;X)&=I(Y;D)+\tau+z_i-L_i-\eps-m_i+V_i,\\
+ I(Z;C_i X)&\le I(Z;D)+r+z_i+h_i-\gamma.
+\end{aligned}\tag{2}
+\]
+For the second identity use the exact pivot increment above and $I(Y;X\mid D)=\tau+z_i+J_i-m_i$. For the third, $A_i$ gives the term $r$, and $A_1\in Z$ implies $I(Z;D\mid C_i X)\ge\gamma$.
+
+The kernel of $B_i$ gives $I(B_i;X\mid Z)\le I(C_i;X\mid Z)$. Consequently $I(Z;C_i)+I(Y;X)\le v+I(Z;C_i X)$. By \emph{BothEnds}, $I(Y_2;D)=\sigma+r$, so $I(Y;D)=\sigma+r+\Delta(2,i)$. Substitution into (2) yields
+\[
+ \boxed{\Delta(2,i)\le\mathsf b+2(L_i-z_i)+z_i+h_i+\eps+m_i-V_i.}\tag{3}
+\]
+This uses only $C_i$ and $C_{i+1}$ even at the last step.
+\newpage
+\hd{4\quad The cost of an observation}
+Fix $3\le t\le e\le8$. Put $Y=Y_{t-1}$, $b=B_{t-2}$, $K=B_{t-1}$ and
+\[
+ q_j=I(Y;A_j\mid D),\quad q'_j=I(Y;B_j\mid D),\quad
+ E_t=L_{t-2}+\eps+m_{t-2}-z_{t-2}-V_{t-2}.
+\]
+For $t\le j\le e$ use $A=A_j$, $B=B_j$, $C=C_j$, $X=C_{j+1}$ and $\delta_j=\Delta(t-1,j-1)+d_j$. We claim
+\[
+\begin{aligned}
+ \mathsf a\le{}& q_j-q'_j+E_t+2(h_j+z_j)+2\delta_j+f_j\\
+              &-I(D;K\mid YB).
+\end{aligned}\tag{4}
+\]
+
+\bh{Observation.} Draw the matching left interior for $X$ as well, using fresh randomness. Apply the observation inequality (2) on page 2 of \emph{Ledger} to the two columns and their left interiors, with $Y$ as observation. The columns have the same mutual information with $Y$, as do the two left interiors. Thus
+\[
+ I(Y;A)+I(Y;B)+I(Y;C)+I(Y;D)\le 2I(Y;ADCX)+2d .
+\]
+The two left interiors add nothing on the right given the ends and their columns. For the information on the right, use
+\[
+\begin{aligned}
+ I(Y;ADCX)&=I(Y;D)+q_j+I(Y;CX\mid AD),\\
+ I(Y;CX\mid AD)&\le I(Z_j;CX\mid AD)=z_j+h_j .
+\end{aligned}
+\]
+Here $Y$ is a subtuple of $Z_j$. This step uses both increments given $AD$.
+
+\bh{Remaining terms.} By (2), $I(Y;C)=I(Y;D)+\tau-E_t$. Also
+\[
+\begin{aligned}
+ I(Y;A)&\ge q_j+\sigma-\delta_j,\\
+ I(Y;B)&\ge q'_j+\tau+\sigma-\delta_j-f_j+I(D;K\mid YB).
+\end{aligned}
+\]
+Indeed $I(D;Z_j\mid Y)=\delta_j$ and $I(D;Z_j B\mid Y)=\delta_j+f_j$. In the second bound expand first at $B$, then $K\in Z_j$. Substitution proves (4).
+\newpage
+\hd{5\quad Linking the pivots at the two ends}
+Write $F=B_e$, $X=C_{e+1}$, $T'=C_e X$ and $Z=Z_e$. Put
+\[
+ s=I(Y;K\mid bD),\qquad
+ E=I(Y;KF\mid bX),\qquad g=I(D;K\mid YF).
+\]
+At the first step, $q_t\le u+s+R_t$ by adjoining $K$ and using $b\in Y$. The key estimate at the last step is
+\[
+ \boxed{q'_e+g\ \ge\ r-3\eps-z_e-h_e+m_e+s-E.}\tag{5}
+\]
+\bh{First expansion.} By adjoining $F$,
+\[
+ s\le q'_e-I(b;F\mid D)+I(Y;K\mid bDF).
+\]
+Insert $X$ and then transfer the conditioning on $D$ by the chain rule. This gives
+\[
+\begin{aligned}
+ I(Y;K\mid bDF)
+ &\le I(Y;X\mid bDF)+I(Y;K\mid bFX)+I(D;K\mid YFX)\\
+ &\le I(YK;X\mid bDF)+E+g .
+\end{aligned}
+\]
+Indeed $I(D;K\mid YFX)\le g+I(K;X\mid YFD)$, and $I(Y;K\mid bFX)\le E$.
+
+\bh{Second expansion.} Use
+\[
+ I(b;F\mid D)=I(b;T'\mid D)-I(b;T'\mid FD)+I(b;F\mid DT').
+\]
+We have $I(b;T'\mid D)\ge r-2\eps$ because $b$ and both columns are independent given $A_{t-2},D$, and (4) of \emph{Ledger} bounds the remaining information about that end by $2\eps$. Moreover
+\[
+ I(b;T'\mid FD)+I(YK;X\mid bDF)
+ \le I(Z;T'\mid FD)=\eps+z_e+h_e-m_e .
+\]
+For the equality, $I(A_e;T'\mid FD)=\eps$ since $C_e$ is independent of $(A_e,X)$ given $F,D$. The rest is $I(Z;T'\mid A_eD)-m_e$ by the pivot kernel. Combining the expansions proves (5).
+
+Finally $E\le\sum_{i=t-1}^e(U_i+V_i)$. Adjoin all the intervening $A_i,B_i$ in order, given $b,X$. At each addition enlarge the past on the first side to include all earlier letters except the immediately preceding one, which stays in the conditioning. This gives exactly the stated upper bound.
+\newpage
+\hd{6\quad Combining six intervals}
+For $t\le j<e$ the chain rule gives $q_{j+1}\le q'_j+R_{j+1}$. Sum (4) and keep the last subtraction $-g$. Apply (5) and the initial bound for $q_t$. The term $s$ cancels. With $\ell=e-t+1$ this gives
+\[
+ \boxed{\begin{aligned}
+ \ell\mathsf a\le{}&\mathsf b+3\eps+z_e+h_e-m_e+\sum_{i=t-1}^{e}(U_i+V_i)\\
+ &+\sum_{j=t}^{e}\big[R_j+E_t+2(h_j+z_j+\delta_j)+f_j\big] .
+ \end{aligned}}\tag{6}
+\]
+
+\bh{Another way to sample a column.} We now prove an inequality independent of the path structure. All terms may be conditioned on any fixed common variable, suppressed throughout. Let $A,N$ be two random variables and $X_1,\ldots,X_k$ columns such that $(A,N,X_i)$ has the same law for every $i$ including the common conditioning variable. Write $\mathcal X=X_1\cdots X_k$, $J=AN$ and
+\[
+ C_*=\sum_{i=1}^k H(X_i)-H(\mathcal X),\qquad
+ D_*=k I(J;X_1)-C_* .
+\]
+For any integer $l\ge1$ we claim
+\[
+ \boxed{\begin{aligned}
+ \big[1-(1-1/k)^l\big]D_*
+ \le{}& I(A;N)\\
+ &+l\big[I(A;X_1\mid N)+I(N;X_1\mid A)\big].
+ \end{aligned}}\tag{7}
+\]
+
+Draw $W_1,\ldots,W_l$ independently from the conditional law of $X_1$ given $J$, independently also of $\mathcal X$ given $J$. Put $S_j=W_1\cdots W_j$, with $S_0$ empty, and $x_j=I(J;S_j)$. The chain rule gives
+\[
+ \begin{aligned}
+ x_l&= I(A;N)-I(A;N\mid S_l)+I(A;S_l\mid N)+I(N;S_l\mid A).
+ \end{aligned}
+\]
+The last two terms are bounded by the corresponding one-draw quantities multiplied by $l$. Use subadditivity conditional on one endpoint and independence conditional on both. This bounds $x_l$ above by the right side of (7).
+
+{\small\color{ink}The conditional copying idea is related to R. Matveev and A. Romashchenko, \emph{Structural Properties of Entropic Vectors and Stability of the Ingleton Inequality}, \ar{2512.02767}, Section 3.1. Here we use an explicit finite recurrence and keep the total correlation of the original columns.}
+\newpage
+\hd{7\quad What repeated samples must reveal}
+For $0\le j<l$ the difference $x_{j+1}-x_j$ is $I(J;X_i\mid S_j)$ for every $i$. Indeed $X_i$ and $W_{j+1}$ have the same joint law with $J,S_j$. Hence
+\[
+\begin{aligned}
+ x_j&\ge I(\mathcal X;S_j)\\
+    &\ge \sum_{i=1}^k I(X_i;S_j)-C_*\\
+    &=D_*-k(x_{j+1}-x_j).
+\end{aligned}
+\]
+The first inequality uses the conditional sampling. The second uses conditional subadditivity. The last line uses $I(X_i;S_j\mid J)=0$. Rearranging gives $x_{j+1}\ge(1-1/k)x_j+D_*/k$. Iteration from $x_0=0$ proves the lower bound in (7).
+
+\bh{First resampling.} Apply (7) to $A=A_1$, $N=A_2$, $\mathcal X=\RR_2$, conditioning on $B_1,D,G$. In this paragraph the displayed information terms include this conditioning. The two endpoints are independent draws from the same conditional law given $\mathcal X$. Each has the same joint law with the eight columns.
+
+The initial left interior $B_0$ gives no extra information on $(N,\mathcal X)$ given $A$. Thus $I(A;N)=R_2$ and $I(A;\mathcal X\mid N)=P_2$. The eight columns are independent given $A$ and also given $N$, with $I(A;X_i)=\eps$. Consequently
+\[
+ \begin{aligned}
+ I(A;X_i\mid N)&=I(N;X_i\mid A)=z_2,\\
+ I(A;\mathcal X)&=R_2+P_2,\qquad C_*=8\eps-(R_2+P_2),\\
+ D_*&=R_2+P_2+8z_2\ge\eps .
+ \end{aligned}
+\]
+In the first line use the definition of $z_2$ and independence of $B_1$ and the retained columns given $A_2,D,G$. In the second, use conditional independence of $A,N$ given all the columns and the common conditioning.
+
+Take $l=31$. Since $62\cdot7^{31}<8^{31}$, (7) gives
+\[
+ \boxed{62(R_2+62z_2)-61(R_2+P_2+8z_2)\ge0 .}\tag{8}
+\]
+In fact the left side is at least $(1-62(7/8)^{31})\eps$. This positive coefficient is retained for the limiting argument.
+\newpage
+\hd{8\quad Arithmetic and exclusion of equality}
+\bh{History sum.} Use the inequalities on pages 3 and 4, equation (6) and equation (8). Write upper estimates as right minus left. For intervals $[t,\min(t+1,8)]$ in order $t=3,\ldots,8$, the weights on (6) divided by 3472 are
+\[
+ 512,\quad128,\quad288,\quad264,\quad242,\quad529 .
+\]
+Equation (3) has weights $3472\cdot1277$ at $i=7$ and $3472\cdot771$ at $i=8$. The weight on (8) is $6801$. The complete list in \texttt{weights.json} has 79 positive integer weights. Expanding in \texttt{history.py} and dividing by 8 gives
+\[
+ 117422897\eps-1474298\mathsf a+1740774\mathsf b-14621894\theta\ge0 .
+\]
+We use the slightly weaker inequality
+\[
+ \boxed{117422897\eps-1474298\mathsf a+1740774\mathsf b-14621460\theta\ge0 .}\tag{9}
+\]
+Equality requires $\theta=0$ and, by the positive remainder in (8), $\eps=0$.
+
+\bh{Six-table sum.} Take normalized limits as in \emph{Ledger}. Use $197933024$ copies of (9), the ten auxiliary inequalities and 509 elementary inequalities in \texttt{bound.json}. The latter counts by table are $158,128,42,22,142,17$. Adding the 212 signed identities gives
+\[
+ 30569947845928888\,Q-208196079612601936\,V\ge0 .
+\]
+Substitute $Q=T$ and divide by 8. For $V\le0$ use $T\ge0$. The two exact expansions in \texttt{check.py} and \texttt{independent.py} use different forms of the observation gap.
+
+\bh{Strictness for the supremum.} If the supremum equalled the fraction on page 1, take a sequence approaching it. Then $T/Q_0\to1$. Take joint normalized limits as on page 10 of \emph{Ledger}, scaling to $Q=26024509951575242$. All positively weighted inequalities would be tight. Impose just the six-table equalities, the tight positive terms there and $\theta=0$. Exact elimination in \texttt{face.py} forces
+\[
+ \tau=10853597140344,\qquad \eps=115052292432.
+\]
+This contradicts $\eps=0$ required by (9). The argument excludes limiting equality without assuming that any finite law attains the supremum.\hfill$\square$
+\end{document}
